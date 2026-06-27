@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الگوهای کندلی — دانشنامه جامع</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #080a10;
+  --surface: #0e1118;
+  --card: #111520;
+  --card-hover: #161b2a;
+  --border: #1e2436;
+  --border-bright: #2a3350;
+  --accent: #f0b429;
+  --accent2: #ff7e47;
+  --green: #10d876;
+  --green-dim: #0f7a42;
+  --red: #ff4560;
+  --red-dim: #8b1a2a;
+  --blue: #4f8ef7;
+  --purple: #a855f7;
+  --text: #dde1f0;
+  --text2: #8892b0;
+  --muted: #4a5568;
+  --highlight: #151c30;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border-bright);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Vazirmatn',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── ANIMATED BG ── */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(ellipse 800px 600px at 20% 10%, rgba(240,180,41,0.04) 0%, transparent 70%),
+    radial-gradient(ellipse 600px 400px at 80% 80%, rgba(79,142,247,0.04) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 300px at 50% 50%, rgba(168,85,247,0.03) 0%, transparent 70%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ── HERO ── */
+.hero{
+  position:relative;
+  z-index:1;
+  padding:60px 24px 40px;
+  text-align:center;
+  overflow:hidden;
+}
+
+.hero-bg{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(240,180,41,0.06) 0%,transparent 100%);
+  pointer-events:none;
+}
+
+.hero-candles{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  gap:6px;
+  padding:0 0 0;
+  opacity:0.07;
+  pointer-events:none;
+}
+
+.hero-candles svg{position:absolute;inset:0;width:100%;height:100%}
+
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(240,180,41,0.1);
+  border:1px solid rgba(240,180,41,0.3);
+  border-radius:20px;
+  padding:6px 18px;
+  font-size:12px;
+  color:var(--accent);
+  font-weight:600;
+  letter-spacing:1px;
+  margin-bottom:20px;
+  text-transform:uppercase;
+}
+
+.hero h1{
+  font-size:clamp(32px,5vw,64px);
+  font-weight:900;
+  line-height:1.1;
+  letter-spacing:-2px;
+  margin-bottom:12px;
+  background:linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent2) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.hero p{
+  font-size:16px;
+  color:var(--text2);
+  max-width:500px;
+  margin:0 auto 36px;
+  line-height:1.7;
+}
+
+.hero-stats{
+  display:flex;
+  justify-content:center;
+  gap:32px;
+  flex-wrap:wrap;
+}
+
+.hero-stat{
+  text-align:center;
+}
+
+.hero-stat .num{
+  font-size:36px;
+  font-weight:900;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  line-height:1;
+}
+
+.hero-stat .lbl{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+/* ── STICKY CONTROLS ── */
+.controls{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(8,10,16,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:16px 24px;
+}
+
+.controls-inner{
+  max-width:1400px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.search-row{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+.search-box{
+  flex:1;
+  position:relative;
+}
+
+.search-box input{
+  width:100%;
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:14px;
+  padding:12px 20px 12px 48px;
+  color:var(--text);
+  font-family:'Vazirmatn',sans-serif;
+  font-size:15px;
+  outline:none;
+  transition:all 0.25s;
+}
+
+.search-box input:focus{
+  border-color:var(--accent);
+  background:var(--card);
+  box-shadow:0 0 0 4px rgba(240,180,41,0.08), 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.search-box input::placeholder{color:var(--muted)}
+
+.search-icon{
+  position:absolute;
+  left:16px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:18px;
+  pointer-events:none;
+}
+
+.view-toggle{
+  display:flex;
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  flex-shrink:0;
+}
+
+.view-btn{
+  padding:10px 14px;
+  background:transparent;
+  border:none;
+  color:var(--muted);
+  cursor:pointer;
+  font-size:16px;
+  transition:all 0.2s;
+}
+
+.view-btn.active{
+  background:var(--accent);
+  color:#000;
+}
+
+/* ── FILTER PILLS ── */
+.filter-row{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+.filter-label{
+  font-size:12px;
+  color:var(--muted);
+  font-weight:600;
+  flex-shrink:0;
+  letter-spacing:0.5px;
+}
+
+.pill{
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:20px;
+  padding:6px 14px;
+  color:var(--text2);
+  font-family:'Vazirmatn',sans-serif;
+  font-size:13px;
+  cursor:pointer;
+  transition:all 0.2s;
+  white-space:nowrap;
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+.pill:hover{border-color:var(--accent);color:var(--accent)}
+
+.pill.active{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#000;
+  font-weight:700;
+  box-shadow:0 4px 12px rgba(240,180,41,0.3);
+}
+
+.pill.p-bull.active{background:var(--green);border-color:var(--green);box-shadow:0 4px 12px rgba(16,216,118,0.3)}
+.pill.p-bear.active{background:var(--red);border-color:var(--red);box-shadow:0 4px 12px rgba(255,69,96,0.3)}
+.pill.p-neu.active{background:var(--purple);border-color:var(--purple);box-shadow:0 4px 12px rgba(168,85,247,0.3)}
+
+/* ── STATS ROW ── */
+.stats-row{
+  max-width:1400px;
+  margin:16px auto 0;
+  padding:0 24px;
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.result-count{
+  font-size:13px;
+  color:var(--muted);
+}
+
+.result-count span{
+  color:var(--accent);
+  font-weight:700;
+  font-size:15px;
+}
+
+/* ── GRID ── */
+.grid{
+  max-width:1400px;
+  margin:20px auto;
+  padding:0 24px 80px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:18px;
+}
+
+.grid.list-view{
+  grid-template-columns:1fr;
+}
+
+/* ── CARD ── */
+.card{
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:20px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+  animation:fadeUp 0.4s ease both;
+  position:relative;
+}
+
+.card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:20px;
+  opacity:0;
+  transition:opacity 0.3s;
+  pointer-events:none;
+}
+
+.card.bull::before{background:radial-gradient(ellipse at 50% 0%,rgba(16,216,118,0.08),transparent 60%)}
+.card.bear::before{background:radial-gradient(ellipse at 50% 0%,rgba(255,69,96,0.08),transparent 60%)}
+.card.neu::before{background:radial-gradient(ellipse at 50% 0%,rgba(168,85,247,0.08),transparent 60%)}
+
+.card:hover{
+  transform:translateY(-6px) scale(1.01);
+  border-color:var(--border-bright);
+  box-shadow:0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(240,180,41,0.1);
+}
+
+.card:hover::before{opacity:1}
+
+.card.bull:hover{border-color:rgba(16,216,118,0.4)}
+.card.bear:hover{border-color:rgba(255,69,96,0.4)}
+.card.neu:hover{border-color:rgba(168,85,247,0.4)}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* card visual */
+.cv{
+  background:#080b12;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:150px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid var(--border);
+}
+
+.cv-grid{
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size:24px 24px;
+}
+
+.cv-glow{
+  position:absolute;
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  filter:blur(40px);
+  opacity:0.15;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  transition:opacity 0.3s;
+}
+
+.card:hover .cv-glow{opacity:0.3}
+
+.bull .cv-glow{background:var(--green)}
+.bear .cv-glow{background:var(--red)}
+.neu .cv-glow{background:var(--purple)}
+
+.cv svg{position:relative;z-index:1}
+
+/* badge */
+.badge{
+  position:absolute;
+  top:12px;
+  right:12px;
+  z-index:2;
+  padding:4px 12px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.3px;
+}
+
+.badge-bull{background:rgba(16,216,118,0.15);color:var(--green);border:1px solid rgba(16,216,118,0.3)}
+.badge-bear{background:rgba(255,69,96,0.15);color:var(--red);border:1px solid rgba(255,69,96,0.3)}
+.badge-neu{background:rgba(168,85,247,0.15);color:var(--purple);border:1px solid rgba(168,85,247,0.3)}
+
+/* number badge */
+.num-badge{
+  position:absolute;
+  top:12px;
+  left:12px;
+  z-index:2;
+  width:24px;height:24px;
+  border-radius:8px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;color:var(--muted);
+}
+
+/* card body */
+.cb{padding:18px 18px 16px}
+
+.cb-name{font-size:16px;font-weight:800;color:var(--text);margin-bottom:3px;line-height:1.3}
+.cb-en{font-size:11px;color:var(--muted);margin-bottom:10px;font-weight:500;letter-spacing:0.3px}
+
+.cb-desc{
+  font-size:13px;
+  line-height:1.85;
+  color:var(--text2);
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+.cb-foot{
+  margin-top:14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-top:12px;
+  border-top:1px solid var(--border);
+}
+
+/* reliability */
+.rel{display:flex;align-items:center;gap:5px}
+.rel-dots{display:flex;gap:3px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--border)}
+.dot.on-bull{background:var(--green)}
+.dot.on-bear{background:var(--red)}
+.dot.on-neu{background:var(--purple)}
+
+.tf{
+  font-size:10px;
+  background:var(--highlight);
+  color:var(--muted);
+  padding:3px 8px;
+  border-radius:6px;
+  letter-spacing:0.2px;
+}
+
+/* list view card */
+.grid.list-view .card{
+  display:flex;
+  flex-direction:row;
+}
+
+.grid.list-view .cv{
+  min-width:160px;
+  min-height:auto;
+  border-bottom:none;
+  border-left:1px solid var(--border);
+}
+
+.grid.list-view .cb-desc{-webkit-line-clamp:1}
+
+/* ── MODAL ── */
+.overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  z-index:500;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  backdrop-filter:blur(8px);
+}
+
+.overlay.open{display:flex}
+
+.modal{
+  background:var(--card);
+  border:1.5px solid var(--border-bright);
+  border-radius:24px;
+  max-width:660px;
+  width:100%;
+  max-height:92vh;
+  overflow-y:auto;
+  animation:modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  position:relative;
+}
+
+@keyframes modalIn{
+  from{opacity:0;transform:scale(0.9) translateY(20px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+
+.modal-close{
+  position:absolute;
+  top:16px;
+  left:16px;
+  background:var(--highlight);
+  border:1px solid var(--border);
+  color:var(--text2);
+  width:36px;height:36px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;
+  z-index:10;
+}
+
+.modal-close:hover{background:var(--border);color:var(--text)}
+
+.modal-visual{
+  background:#060810;
+  border-radius:20px 20px 0 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px;
+  min-height:210px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid var(--border);
+}
+
+.modal-vgrid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+
+.modal-vglow{
+  position:absolute;
+  width:200px;height:200px;
+  border-radius:50%;
+  filter:blur(60px);
+  opacity:0.12;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+}
+
+.modal-body{padding:24px}
+
+.modal-body h2{font-size:26px;font-weight:900;letter-spacing:-0.5px;margin-bottom:4px}
+.modal-en{font-size:14px;color:var(--muted);margin-bottom:16px;font-weight:500}
+
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+
+.modal-section{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+}
+
+.modal-section.full{grid-column:1/-1}
+
+.modal-section h3{
+  font-size:11px;
+  font-weight:800;
+  color:var(--accent);
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-bottom:10px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.modal-section p{font-size:13.5px;line-height:1.9;color:var(--text2)}
+
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+
+.chip{
+  background:var(--highlight);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:5px 12px;
+  font-size:12px;
+  color:var(--text);
+}
+
+/* ── NO RESULTS ── */
+.no-res{
+  grid-column:1/-1;
+  text-align:center;
+  padding:100px 24px;
+}
+
+.no-res .nr-icon{font-size:64px;margin-bottom:16px;display:block}
+.no-res p{font-size:18px;color:var(--text2)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  .hero h1{font-size:28px}
+  .grid{grid-template-columns:1fr;padding:0 16px 60px}
+  .controls{padding:12px 16px}
+  .modal-grid{grid-template-columns:1fr}
+  .hero-stats{gap:20px}
+  .hero-stat .num{font-size:28px}
+  .grid.list-view .cv{min-width:120px}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-badge">🕯️ &nbsp; دانشنامه جامع تحلیل تکنیکال</div>
+  <h1>الگوهای کندلی</h1>
+  <p>راهنمای کامل ۱۵۰ الگوی شمعی ژاپنی با توضیح، نمودار و راهنمای معامله</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num" id="totalCount">200</div><div class="lbl">الگوی کندلی</div></div>
+    <div class="hero-stat"><div class="num">۳</div><div class="lbl">دسته‌بندی اصلی</div></div>
+    <div class="hero-stat"><div class="num">۵</div><div class="lbl">سطح اعتبار</div></div>
+    <div class="hero-stat"><div class="num">∞</div><div class="lbl">قابل جستجو</div></div>
+  </div>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <div class="controls-inner">
+    <div class="search-row">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="جستجو به فارسی یا انگلیسی..." autocomplete="off">
+      </div>
+      <div class="view-toggle">
+        <button class="view-btn active" id="btnGrid" title="نمای کارت">▦</button>
+        <button class="view-btn" id="btnList" title="نمای لیست">☰</button>
+      </div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">نوع:</span>
+      <button class="pill active" data-f="all">همه</button>
+      <button class="pill p-bull" data-f="bullish">🟢 صعودی</button>
+      <button class="pill p-bear" data-f="bearish">🔴 نزولی</button>
+      <button class="pill p-neu" data-f="neutral">⚡ بازگشتی</button>
+      <span class="filter-label" style="margin-right:8px">تعداد کندل:</span>
+      <button class="pill" data-f="single">تک کندل</button>
+      <button class="pill" data-f="double">دو کندل</button>
+      <button class="pill" data-f="triple">سه کندل</button>
+      <button class="pill" data-f="multi">چند کندل</button>
+    </div>
+  </div>
+</div>
+
+<div class="stats-row">
+  <div class="result-count">نمایش <span id="visCnt">150</span> الگو</div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="mClose">✕</button>
+    <div class="modal-visual" id="mVis">
+      <div class="modal-vgrid"></div>
+      <div class="modal-vglow" id="mGlow"></div>
+    </div>
+    <div class="modal-body">
+      <h2 id="mName"></h2>
+      <div class="modal-en" id="mEn"></div>
+      <div id="mBadge"></div>
+      <div class="modal-grid">
+        <div class="modal-section full">
+          <h3>📖 توضیح الگو</h3>
+          <p id="mDesc"></p>
+        </div>
+        <div class="modal-section full">
+          <h3>💹 نحوه معامله</h3>
+          <p id="mTrade"></p>
+        </div>
+        <div class="modal-section">
+          <h3>🏷️ ویژگی‌ها</h3>
+          <div class="chips" id="mChips"></div>
+        </div>
+        <div class="modal-section">
+          <h3>⏱️ تایم‌فریم</h3>
+          <p id="mTf" style="font-size:13px;color:var(--text2)"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const G='#10d876', R='#ff4560', A='#f0b429', W='#6b7394', P='#a855f7', B='#4f8ef7';
+
+/* SVG helpers */
+function c(x,o,cl,h,l,col,w=13){
+  const top=Math.min(o,cl),bot=Math.max(o,cl),ht=Math.max(bot-top,2);
+  return `<rect x="${x-w/2}" y="${top}" width="${w}" height="${ht}" fill="${col}" rx="2"/>
+<line x1="${x}" y1="${h}" x2="${x}" y2="${top}" stroke="${col}" stroke-width="1.5"/>
+<line x1="${x}" y1="${bot}" x2="${x}" y2="${l}" stroke="${col}" stroke-width="1.5"/>`;
+}
+
+function doji(x,y,w=13){
+  return `<rect x="${x-w/2}" y="${y-1.5}" width="${w}" height="3" fill="${W}" rx="1"/>
+<line x1="${x}" y1="${y-25}" x2="${x}" y2="${y-1.5}" stroke="${W}" stroke-width="1.5"/>
+<line x1="${x}" y1="${y+1.5}" x2="${x}" y2="${y+25}" stroke="${W}" stroke-width="1.5"/>`;
+}
+
+function arr(x,y,up,col){
+  if(up)return`<polygon points="${x},${y-10} ${x-7},${y+4} ${x+7},${y+4}" fill="${col}" opacity="0.9"/>
+<line x1="${x}" y1="${y-10}" x2="${x}" y2="${y+10}" stroke="${col}" stroke-width="0" opacity="0"/>`;
+  return`<polygon points="${x},${y+10} ${x-7},${y-4} ${x+7},${y-4}" fill="${col}" opacity="0.9"/>`;
+}
+
+function wrap(inner,w=160,h=130){
+  return`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${inner}</svg>`;
+}
+
+// ──────────────────────────────────────────────────────────────
+// ALL 150 PATTERNS
+// ──────────────────────────────────────────────────────────────
+const patterns=[
+// ═══ 1-10: SINGLE BASIC ═══
+{id:1,name:"دوجی استاندارد",en:"Standard Doji",type:"neutral",group:"single",rel:3,tf:"همه تایم‌فریم‌ها",
+desc:"قیمت باز و بسته تقریباً برابر است. تردید کامل بین خریداران و فروشندگان. هیچ طرفی پیروز نشده است.",
+trade:"در انتهای روند صعودی: سیگنال فروش. در انتهای نزولی: سیگنال خرید. حتماً تأییدیه کندل بعدی لازم است.",
+chips:["بازگشتی","تردید","توازن قدرت"],
+svg(){return wrap(doji(80,65))}},
+
+{id:2,name:"چکش",en:"Hammer",type:"bullish",group:"single",rel:4,tf:"روزانه / هفتگی",
+desc:"بدنه کوچک در بالا، سایه پایینی بلند (حداقل ۲ برابر بدنه). در انتهای نزول خریداران قیمت را از پایین برگرداندند.",
+trade:"تأیید با کندل صعودی بعدی. ورود خرید در بازگشایی فردا. حد ضرر زیر سایه پایینی.",
+chips:["صعودی","انتهای نزول","سایه بلند"],
+svg(){return wrap(c(80,38,48,35,92,G)+arr(105,45,true,G))}},
+
+{id:3,name:"چکش معکوس",en:"Inverted Hammer",type:"bullish",group:"single",rel:3,tf:"روزانه",
+desc:"بدنه کوچک پایین، سایه بالایی بلند. خریداران تلاش کردند اما موفق نشدند؛ اما همین تلاش نشانه تغییر احساسات است.",
+trade:"نیاز به کندل صعودی تأییدیه دارد. ورود در بسته شدن تأییدیه. حد ضرر زیر بدنه.",
+chips:["صعودی","ضعیف‌تر","نیاز تأیید"],
+svg(){return wrap(c(80,68,78,22,82,G)+arr(105,45,true,G))}},
+
+{id:4,name:"مرد آویخته",en:"Hanging Man",type:"bearish",group:"single",rel:3,tf:"روزانه / هفتگی",
+desc:"شکل چکش اما در اوج روند صعودی. فروشندگان قدرت گرفتند و قیمت را پایین کشیدند، اما کندل بالا بسته شد.",
+trade:"تأیید با کندل نزولی بعدی الزامی است. حد ضرر بالای بیشترین قیمت.",
+chips:["نزولی","انتهای صعود","هشدار"],
+svg(){return wrap(c(80,32,42,29,88,R)+arr(105,75,false,R))}},
+
+{id:5,name:"ستاره تیرانداز",en:"Shooting Star",type:"bearish",group:"single",rel:4,tf:"روزانه / ۴ ساعته",
+desc:"در اوج صعود. سایه بالایی بلند نشان می‌دهد قیمت بالا رفت اما فروشندگان آن را پس راندند.",
+trade:"ورود فروش در بازگشایی فردا. حد ضرر بالای سایه بالایی.",
+chips:["نزولی","قوی","سایه بلند بالا"],
+svg(){return wrap(c(80,72,82,22,86,R)+arr(105,75,false,R))}},
+
+{id:6,name:"ماروبوزو صعودی",en:"Bullish Marubozu",type:"bullish",group:"single",rel:4,tf:"همه تایم‌فریم‌ها",
+desc:"کندل سبز بدون سایه. خریداران از ابتدا تا انتها کنترل کامل داشتند. قدرت خرید فوق‌العاده زیاد است.",
+trade:"سیگنال ادامه صعود. ورود خرید در کندل بعدی.",
+chips:["صعودی","بسیار قوی","بدون سایه","ادامه روند"],
+svg(){return wrap(c(80,25,90,25,90,G,18))}},
+
+{id:7,name:"ماروبوزو نزولی",en:"Bearish Marubozu",type:"bearish",group:"single",rel:4,tf:"همه تایم‌فریم‌ها",
+desc:"کندل قرمز بدون سایه. فروشندگان کنترل کامل داشتند. فشار فروش بسیار زیاد است.",
+trade:"سیگنال ادامه نزول. ورود فروش در کندل بعدی.",
+chips:["نزولی","بسیار قوی","بدون سایه"],
+svg(){return wrap(c(80,25,90,25,90,R,18))}},
+
+{id:8,name:"دوجی سنگ قبر",en:"Gravestone Doji",type:"bearish",group:"single",rel:4,tf:"روزانه",
+desc:"بدنه در پایین، سایه بالایی خیلی بلند. قیمت بالا رفت اما دقیقاً به نقطه شروع بازگشت. فشار فروش شدید در اوج.",
+trade:"در انتهای صعود سیگنال فروش قوی. حد ضرر بالای سایه.",
+chips:["نزولی","انتهای صعود","قوی"],
+svg(){return wrap(`<rect x="74" y="82" width="13" height="3" fill="${R}" rx="1"/>
+<line x1="80" y1="20" x2="80" y2="82" stroke="${R}" stroke-width="1.5"/>
+<line x1="80" y1="85" x2="80" y2="90" stroke="${R}" stroke-width="1.5"/>
+${arr(105,75,false,R)}`)}},
+
+{id:9,name:"دوجی سنجاقک",en:"Dragonfly Doji",type:"bullish",group:"single",rel:4,tf:"روزانه",
+desc:"بدنه در بالا، سایه پایینی خیلی بلند. قیمت پایین رفت اما دقیقاً به نقطه شروع برگشت. فشار خرید شدید در کف.",
+trade:"در انتهای نزول سیگنال خرید قوی. حد ضرر زیر سایه.",
+chips:["صعودی","انتهای نزول","قوی"],
+svg(){return wrap(`<rect x="74" y="37" width="13" height="3" fill="${G}" rx="1"/>
+<line x1="80" y1="40" x2="80" y2="100" stroke="${G}" stroke-width="1.5"/>
+<line x1="80" y1="34" x2="80" y2="37" stroke="${G}" stroke-width="1.5"/>
+${arr(105,45,true,G)}`)}},
+
+{id:10,name:"اسپینینگ تاپ",en:"Spinning Top",type:"neutral",group:"single",rel:2,tf:"همه تایم‌فریم‌ها",
+desc:"بدنه کوچک، سایه‌های بلند در هر دو طرف. تردید شدید. نه خریدار نه فروشنده کنترل ندارد.",
+trade:"به تنهایی سیگنال نیست. با ابزارهای دیگر ترکیب کنید.",
+chips:["بی‌طرف","تردید","کشمکش"],
+svg(){return wrap(c(80,55,70,22,100,W))}},
+
+// ═══ 11-20: SINGLE SPECIAL ═══
+{id:11,name:"دوجی پا بلند",en:"Long-Legged Doji",type:"neutral",group:"single",rel:3,tf:"روزانه / هفتگی",
+desc:"دوجی با سایه‌های بسیار بلند در هر دو طرف. نوسان شدید اما بازگشت به قیمت ابتدایی. تردید شدید بازار.",
+trade:"در سطوح حمایت/مقاومت قوی معنادار است. کندل بعدی جهت را مشخص می‌کند.",
+chips:["بی‌طرف","نوسان بالا","تردید شدید"],
+svg(){return wrap(`<rect x="74" y="62" width="13" height="3" fill="${W}" rx="1"/>
+<line x1="80" y1="10" x2="80" y2="62" stroke="${W}" stroke-width="1.5"/>
+<line x1="80" y1="65" x2="80" y2="115" stroke="${W}" stroke-width="1.5"/>`)}},
+
+{id:12,name:"دوجی چهار قیمت",en:"Four Price Doji",type:"neutral",group:"single",rel:1,tf:"همه تایم‌فریم‌ها",
+desc:"نادرترین دوجی. باز، بسته، بالا و پایین همه یکسانند. معمولاً نشانه کمبود نقدینگی است.",
+trade:"ارزش معاملاتی مستقل ندارد. نشانه بازار خفته.",
+chips:["بی‌طرف","نادر","کم نقدینگی"],
+svg(){return wrap(`<line x1="55" y1="65" x2="105" y2="65" stroke="${W}" stroke-width="3"/>
+<text x="80" y="95" text-anchor="middle" fill="${W}" font-size="9" font-family="Vazirmatn">O=H=L=C</text>`)}},
+
+{id:13,name:"کمربند صعودی",en:"Belt Hold Bullish",type:"bullish",group:"single",rel:3,tf:"روزانه",
+desc:"کندل صعودی که در پایین‌ترین قیمت باز می‌شود (بدون سایه پایینی). خریداران از همان ابتدا قدرت را در دست گرفتند.",
+trade:"ورود خرید در بسته شدن یا باز شدن کندل بعدی.",
+chips:["صعودی","بدون سایه پایین","خرید از کف"],
+svg(){return wrap(c(80,90,22,90,22,G,16)+arr(105,35,true,G))}},
+
+{id:14,name:"کمربند نزولی",en:"Belt Hold Bearish",type:"bearish",group:"single",rel:3,tf:"روزانه",
+desc:"کندل نزولی که در بالاترین قیمت باز می‌شود (بدون سایه بالایی). فروشندگان از همان ابتدا کنترل داشتند.",
+trade:"ورود فروش در کندل بعدی.",
+chips:["نزولی","بدون سایه بالا","فروش از سقف"],
+svg(){return wrap(c(80,22,90,22,90,R,16)+arr(105,95,false,R))}},
+
+{id:15,name:"خط سفید بلند",en:"Long White Candle",type:"bullish",group:"single",rel:3,tf:"همه تایم‌فریم‌ها",
+desc:"کندل صعودی بزرگ با بدنه بلند. خریداران کنترل کامل داشتند. سیگنال قوی ادامه صعود.",
+trade:"در روند صعودی: ورود خرید. در انتهای نزول: احتمال برگشت.",
+chips:["صعودی","بدنه بلند","قدرت خرید"],
+svg(){return wrap(c(80,22,92,19,95,G,15))}},
+
+{id:16,name:"خط سیاه بلند",en:"Long Black Candle",type:"bearish",group:"single",rel:3,tf:"همه تایم‌فریم‌ها",
+desc:"کندل نزولی بزرگ. فروشندگان کنترل کامل داشتند.",
+trade:"در روند نزولی: ورود فروش. در انتهای صعود: احتمال برگشت.",
+chips:["نزولی","بدنه بلند","قدرت فروش"],
+svg(){return wrap(c(80,22,92,19,95,R,15))}},
+
+{id:17,name:"خط کوتاه سفید",en:"Short White Candle",type:"bullish",group:"single",rel:1,tf:"همه تایم‌فریم‌ها",
+desc:"کندل صعودی با بدنه کوچک. قدرت خرید محدود است.",
+trade:"به تنهایی سیگنال قوی نیست.",
+chips:["صعودی","ضعیف","تردید خفیف"],
+svg(){return wrap(c(80,57,68,54,72,G,13))}},
+
+{id:18,name:"دوجی بی‌طرف",en:"Neutral Doji",type:"neutral",group:"single",rel:2,tf:"همه تایم‌فریم‌ها",
+desc:"دوجی با سایه‌های کوتاه مساوی در هر دو طرف. بازار در تعادل کامل است.",
+trade:"با الگوهای دیگر ترکیب کنید.",
+chips:["بی‌طرف","تعادل","کم نوسان"],
+svg(){return wrap(`<rect x="74" y="60" width="13" height="3" fill="${W}" rx="1"/>
+<line x1="80" y1="42" x2="80" y2="60" stroke="${W}" stroke-width="1.5"/>
+<line x1="80" y1="63" x2="80" y2="82" stroke="${W}" stroke-width="1.5"/>`)}},
+
+{id:19,name:"چکش صعودی سفید",en:"White Hammer",type:"bullish",group:"single",rel:4,tf:"روزانه / هفتگی",
+desc:"چکش با بدنه سبز. قوی‌تر از چکش قرمز چون بدنه صعودی است. خریداران برنده شدند.",
+trade:"یکی از قوی‌ترین سیگنال‌های خرید تک‌کندله در کف.",
+chips:["صعودی","قوی","بدنه سبز"],
+svg(){return wrap(c(80,38,48,35,94,G)+arr(105,42,true,G))}},
+
+{id:20,name:"مرد آویخته سیاه",en:"Black Hanging Man",type:"bearish",group:"single",rel:4,tf:"روزانه",
+desc:"مرد آویخته با بدنه قرمز. قوی‌تر از نسخه سبز. فروشندگان برنده شدند.",
+trade:"تأیید با کندل نزولی بعد. ورود فروش در بازگشایی.",
+chips:["نزولی","قوی","بدنه قرمز"],
+svg(){return wrap(c(80,32,42,29,90,R)+arr(105,75,false,R))}},
+
+// ═══ 21-40: DOUBLE PATTERNS ═══
+{id:21,name:"پوشا صعودی",en:"Bullish Engulfing",type:"bullish",group:"double",rel:5,tf:"روزانه / هفتگی",
+desc:"کندل صعودی کاملاً بدنه کندل نزولی قبل را می‌پوشاند. خریداران کنترل کامل بازار را گرفتند.",
+trade:"ورود در بسته شدن کندل دوم. حد ضرر زیر پایین‌ترین قیمت الگو.",
+chips:["صعودی","بسیار قوی","بازگشتی","کلاسیک"],
+svg(){return wrap(c(55,42,62,39,65,R)+c(95,67,20,17,70,G,18)+arr(122,38,true,G))}},
+
+{id:22,name:"پوشا نزولی",en:"Bearish Engulfing",type:"bearish",group:"double",rel:5,tf:"روزانه / هفتگی",
+desc:"کندل نزولی کاملاً بدنه کندل صعودی قبل را می‌پوشاند. فروشندگان کنترل کامل گرفتند.",
+trade:"ورود فروش در بسته شدن کندل دوم. حد ضرر بالای بالاترین قیمت.",
+chips:["نزولی","بسیار قوی","بازگشتی","کلاسیک"],
+svg(){return wrap(c(55,55,35,32,58,G)+c(95,28,73,25,76,R,18)+arr(122,88,false,R))}},
+
+{id:23,name:"هارامی صعودی",en:"Bullish Harami",type:"bullish",group:"double",rel:3,tf:"روزانه",
+desc:"کندل صعودی کوچک درون بدنه کندل نزولی بزرگ. کاهش فشار فروش.",
+trade:"نیاز به تأییدیه. اگر کندل سوم صعودی بود، ورود خرید.",
+chips:["صعودی","ضعیف‌تر","نیاز تأیید"],
+svg(){return wrap(c(52,25,85,22,88,R,18)+c(95,58,45,43,60,G))}},
+
+{id:24,name:"هارامی نزولی",en:"Bearish Harami",type:"bearish",group:"double",rel:3,tf:"روزانه",
+desc:"کندل نزولی کوچک درون بدنه کندل صعودی بزرگ. کاهش فشار خرید.",
+trade:"اگر کندل سوم نزولی بود، ورود فروش.",
+chips:["نزولی","ضعیف‌تر","نیاز تأیید"],
+svg(){return wrap(c(52,85,25,22,88,G,18)+c(95,48,62,46,64,R))}},
+
+{id:25,name:"پوشش ابر سیاه",en:"Dark Cloud Cover",type:"bearish",group:"double",rel:4,tf:"روزانه / هفتگی",
+desc:"کندل صعودی قوی، سپس کندل نزولی که بالاتر باز می‌شود اما بیشتر از نیمه بدنه اول را می‌پوشاند.",
+trade:"ورود فروش در بسته شدن کندل دوم. حد ضرر بالای کندل اول.",
+chips:["نزولی","قوی","نیمه پوشش"],
+svg(){return wrap(c(52,68,25,22,72,G)+c(95,18,60,15,64,R))}},
+
+{id:26,name:"خط نافذ",en:"Piercing Line",type:"bullish",group:"double",rel:4,tf:"روزانه / هفتگی",
+desc:"کندل نزولی، سپس کندل صعودی که پایین‌تر باز اما بالاتر از نیمه بدنه اول بسته می‌شود.",
+trade:"ورود خرید در بسته شدن کندل دوم.",
+chips:["صعودی","قوی","نیمه پوشش"],
+svg(){return wrap(c(52,28,72,25,76,R)+c(95,82,38,35,85,G)+arr(120,35,true,G))}},
+
+{id:27,name:"هارامی کراس صعودی",en:"Bullish Harami Cross",type:"bullish",group:"double",rel:4,tf:"روزانه / هفتگی",
+desc:"هارامی با دوجی به عنوان کندل دوم. قوی‌تر از هارامی معمولی.",
+trade:"تأییدیه اجباری. ورود در کندل صعودی سوم.",
+chips:["صعودی","قوی","دوجی"],
+svg(){return wrap(c(52,25,85,22,88,R,18)+doji(95,55))}},
+
+{id:28,name:"هارامی کراس نزولی",en:"Bearish Harami Cross",type:"bearish",group:"double",rel:4,tf:"روزانه / هفتگی",
+desc:"هارامی نزولی با دوجی. قوی‌تر از هارامی معمولی.",
+trade:"تأییدیه اجباری. ورود در کندل نزولی سوم.",
+chips:["نزولی","قوی","دوجی"],
+svg(){return wrap(c(52,85,25,22,88,G,18)+doji(95,45))}},
+
+{id:29,name:"پینست صعودی",en:"Tweezer Bottom",type:"bullish",group:"double",rel:3,tf:"روزانه",
+desc:"دو کندل با کمترین قیمت یکسان. حمایت قوی در آن سطح.",
+trade:"ورود خرید. حد ضرر زیر کف مشترک.",
+chips:["صعودی","حمایت قوی","دو کف یکسان"],
+svg(){return wrap(c(52,45,88,42,92,R)+c(95,88,40,42,92,G)+`<line x1="35" y1="92" x2="115" y2="92" stroke="${A}" stroke-width="1" stroke-dasharray="4,3"/>`)}},
+
+{id:30,name:"پینست نزولی",en:"Tweezer Top",type:"bearish",group:"double",rel:3,tf:"روزانه",
+desc:"دو کندل با بیشترین قیمت یکسان. مقاومت قوی در آن سطح.",
+trade:"ورود فروش. حد ضرر بالای سقف مشترک.",
+chips:["نزولی","مقاومت قوی","دو سقف یکسان"],
+svg(){return wrap(c(52,62,25,22,65,G)+c(95,25,67,22,68,R)+`<line x1="35" y1="22" x2="115" y2="22" stroke="${A}" stroke-width="1" stroke-dasharray="4,3"/>`)}},
+
+{id:31,name:"قطعه برق صعودی",en:"Bullish Kicker",type:"bullish",group:"double",rel:5,tf:"روزانه / هفتگی",
+desc:"کندل نزولی، سپس کندل صعودی با گپ بزرگ بالاتر. تغییر ناگهانی و قوی سنتیمنت.",
+trade:"ورود خرید در باز شدن کندل صعودی. یکی از قوی‌ترین سیگنال‌ها.",
+chips:["صعودی","بسیار قوی","گپ بزرگ","نادر"],
+svg(){return wrap(c(52,55,85,52,88,R)+c(100,22,52,19,55,G,16)+arr(125,35,true,G))}},
+
+{id:32,name:"قطعه برق نزولی",en:"Bearish Kicker",type:"bearish",group:"double",rel:5,tf:"روزانه / هفتگی",
+desc:"کندل صعودی، سپس کندل نزولی با گپ بزرگ پایین‌تر. تغییر ناگهانی و قوی سنتیمنت.",
+trade:"ورود فروش در باز شدن کندل نزولی.",
+chips:["نزولی","بسیار قوی","گپ بزرگ","نادر"],
+svg(){return wrap(c(52,48,22,19,52,G)+c(100,75,48,45,78,R,16)+arr(125,90,false,R))}},
+
+{id:33,name:"کانتر آتاک صعودی",en:"Bullish Counterattack",type:"bullish",group:"double",rel:3,tf:"روزانه",
+desc:"کندل نزولی بزرگ، سپس کندل صعودی که در همان سطح بسته شدن کندل قبل می‌بندد.",
+trade:"نیاز به تأیید دارد. در صورت صعودی بودن کندل سوم، ورود خرید.",
+chips:["صعودی","بسته شدن برابر","نیاز تأیید"],
+svg(){return wrap(c(52,25,72,22,76,R)+c(95,98,72,70,100,G)+`<line x1="35" y1="72" x2="115" y2="72" stroke="${A}" stroke-width="1" stroke-dasharray="3,3"/>`)}},
+
+{id:34,name:"کانتر آتاک نزولی",en:"Bearish Counterattack",type:"bearish",group:"double",rel:3,tf:"روزانه",
+desc:"کندل صعودی بزرگ، سپس کندل نزولی که در همان سطح بسته می‌شود.",
+trade:"در صورت نزولی بودن کندل سوم، ورود فروش.",
+chips:["نزولی","بسته شدن برابر","نیاز تأیید"],
+svg(){return wrap(c(52,75,28,25,79,G)+c(95,22,48,20,52,R)+`<line x1="35" y1="48" x2="115" y2="48" stroke="${A}" stroke-width="1" stroke-dasharray="3,3"/>`)}},
+
+{id:35,name:"ستاره دوجی",en:"Doji Star",type:"neutral",group:"double",rel:4,tf:"روزانه",
+desc:"کندل بزرگ به همراه یک دوجی با گپ. نشانه تردید پس از حرکت قوی.",
+trade:"جهت معامله بستگی به روند قبل دارد.",
+chips:["بازگشتی","گپ","تردید"],
+svg(){return wrap(c(52,75,25,22,79,G)+doji(100,18))}},
+
+{id:36,name:"روی گردن",en:"On Neck",type:"bearish",group:"double",rel:3,tf:"روزانه",
+desc:"کندل نزولی، سپس کندل صعودی که در کمترین قیمت کندل قبل بسته می‌شود. ادامه نزول.",
+trade:"ورود فروش در بازگشایی کندل بعدی.",
+chips:["نزولی","ادامه روند","بسته شدن در کف"],
+svg(){return wrap(c(52,22,65,19,69,R)+c(95,78,65,62,82,G)+`<line x1="35" y1="65" x2="115" y2="65" stroke="${A}" stroke-width="1" stroke-dasharray="3,3"/>`)}},
+
+{id:37,name:"داخل گردن",en:"In Neck",type:"bearish",group:"double",rel:2,tf:"روزانه",
+desc:"مشابه روی گردن اما کندل صعودی اندکی بالاتر از کف بسته می‌شود.",
+trade:"در صورت نزولی بودن کندل بعدی، ورود فروش.",
+chips:["نزولی","ادامه روند","ضعیف"],
+svg(){return wrap(c(52,22,65,19,69,R)+c(95,78,60,58,82,G))}},
+
+{id:38,name:"خط ثاکینگ",en:"Thrusting Line",type:"bearish",group:"double",rel:3,tf:"روزانه",
+desc:"کندل نزولی، سپس کندل صعودی که کمتر از نیمه بدنه نزولی را می‌پوشاند.",
+trade:"اگر کندل بعدی نزولی بود، وارد فروش شوید.",
+chips:["نزولی","ادامه روند","پوشش ناقص"],
+svg(){return wrap(c(52,22,72,19,76,R)+c(95,82,55,52,85,G))}},
+
+{id:39,name:"گاپ پیش رو صعودی",en:"Bullish Gap Side-by-Side",type:"bullish",group:"double",rel:3,tf:"روزانه",
+desc:"دو کندل صعودی با اندازه یکسان که پس از یک گپ بالاتر تشکیل می‌شوند.",
+trade:"ادامه روند صعودی. ورود خرید.",
+chips:["صعودی","ادامه روند","گپ"],
+svg(){return wrap(c(52,68,28,25,72,G)+c(95,65,28,25,68,G))}},
+
+{id:40,name:"گاپ پیش رو نزولی",en:"Bearish Gap Side-by-Side",type:"bearish",group:"double",rel:3,tf:"روزانه",
+desc:"دو کندل نزولی یکسان پس از یک گپ پایین‌تر. ادامه روند نزولی.",
+trade:"ورود فروش.",
+chips:["نزولی","ادامه روند","گپ"],
+svg(){return wrap(c(52,28,68,25,72,R)+c(95,32,68,29,72,R))}},
+
+// ═══ 41-70: TRIPLE PATTERNS ═══
+{id:41,name:"ستاره صبحگاهی",en:"Morning Star",type:"bullish",group:"triple",rel:5,tf:"روزانه / هفتگی",
+desc:"یکی از قوی‌ترین الگوهای بازگشتی. کندل نزولی، کندل کوچک (گپ)، کندل صعودی قوی که نیمه یا بیشتر کندل اول را می‌پوشاند.",
+trade:"ورود خرید در بسته شدن کندل سوم. حد ضرر زیر کف کندل دوم.",
+chips:["صعودی","بسیار قوی","کلاسیک","سه کندله"],
+svg(){return wrap(c(35,28,78,25,82,R)+c(80,88,80,78,92,W,10)+c(125,75,25,22,78,G),175)}},
+
+{id:42,name:"ستاره عصرگاهی",en:"Evening Star",type:"bearish",group:"triple",rel:5,tf:"روزانه / هفتگی",
+desc:"معکوس ستاره صبحگاهی. کندل صعودی، کندل کوچک (گپ)، کندل نزولی قوی.",
+trade:"ورود فروش در بسته شدن کندل سوم.",
+chips:["نزولی","بسیار قوی","کلاسیک","سه کندله"],
+svg(){return wrap(c(35,78,28,25,82,G)+c(80,18,28,13,32,W,10)+c(125,25,75,22,78,R),175)}},
+
+{id:43,name:"ستاره دوجی صبحگاهی",en:"Morning Doji Star",type:"bullish",group:"triple",rel:5,tf:"روزانه / هفتگی",
+desc:"مانند ستاره صبحگاهی اما کندل میانی یک دوجی است. قوی‌ترین نسخه.",
+trade:"ورود خرید در بسته شدن کندل سوم.",
+chips:["صعودی","بسیار قوی","دوجی میانی"],
+svg(){return wrap(c(35,28,78,25,82,R)+doji(80,88)+c(125,75,25,22,78,G),175)}},
+
+{id:44,name:"ستاره دوجی عصرگاهی",en:"Evening Doji Star",type:"bearish",group:"triple",rel:5,tf:"روزانه / هفتگی",
+desc:"مانند ستاره عصرگاهی با دوجی در وسط. قوی‌ترین الگوی بازگشتی نزولی.",
+trade:"ورود فروش در بسته شدن کندل سوم.",
+chips:["نزولی","بسیار قوی","دوجی میانی"],
+svg(){return wrap(c(35,78,28,25,82,G)+doji(80,20)+c(125,25,78,22,82,R),175)}},
+
+{id:45,name:"سه سرباز سفید",en:"Three White Soldiers",type:"bullish",group:"triple",rel:5,tf:"روزانه / هفتگی",
+desc:"سه کندل صعودی بزرگ متوالی. هر کندل در بدنه قبلی باز و بالاتر بسته می‌شود. تغییر کامل روند.",
+trade:"ورود خرید. یکی از مطمئن‌ترین سیگنال‌های صعودی.",
+chips:["صعودی","بسیار قوی","تغییر روند"],
+svg(){return wrap(c(38,92,65,62,95,G)+c(80,62,38,35,65,G)+c(122,35,15,12,38,G),175)}},
+
+{id:46,name:"سه کلاغ سیاه",en:"Three Black Crows",type:"bearish",group:"triple",rel:5,tf:"روزانه / هفتگی",
+desc:"سه کندل نزولی بزرگ متوالی. هر کندل پایین‌تر باز و بسته می‌شود. تغییر کامل روند به نزولی.",
+trade:"ورود فروش. یکی از مطمئن‌ترین سیگنال‌های نزولی.",
+chips:["نزولی","بسیار قوی","تغییر روند"],
+svg(){return wrap(c(38,28,55,25,58,R)+c(80,58,78,55,82,R)+c(122,80,98,77,102,R),175)}},
+
+{id:47,name:"بچه رها شده صعودی",en:"Bullish Abandoned Baby",type:"bullish",group:"triple",rel:5,tf:"روزانه / هفتگی",
+desc:"نادر و بسیار قوی. کندل نزولی، دوجی با گپ پایین، کندل صعودی با گپ بالا.",
+trade:"ورود خرید فوری. حد ضرر زیر دوجی.",
+chips:["صعودی","بسیار نادر","بسیار قوی","گپ دوطرفه"],
+svg(){return wrap(c(35,25,75,22,78,R)+doji(80,92)+c(125,75,25,22,78,G),175)}},
+
+{id:48,name:"بچه رها شده نزولی",en:"Bearish Abandoned Baby",type:"bearish",group:"triple",rel:5,tf:"روزانه / هفتگی",
+desc:"معکوس بچه رها شده صعودی. کندل صعودی، دوجی با گپ بالا، کندل نزولی با گپ پایین.",
+trade:"ورود فروش فوری.",
+chips:["نزولی","بسیار نادر","بسیار قوی","گپ دوطرفه"],
+svg(){return wrap(c(35,78,28,25,82,G)+doji(80,18)+c(125,28,78,25,82,R),175)}},
+
+{id:49,name:"سه داخل بالا",en:"Three Inside Up",type:"bullish",group:"triple",rel:4,tf:"روزانه",
+desc:"هارامی صعودی + کندل سوم که بالای کندل اول می‌بندد. تأیید الگوی هارامی.",
+trade:"ورود خرید در بسته شدن کندل سوم.",
+chips:["صعودی","قابل اعتماد","تأیید هارامی"],
+svg(){return wrap(c(40,28,88,25,92,R,16)+c(82,60,45,42,63,G)+c(122,42,22,19,65,G),175)}},
+
+{id:50,name:"سه داخل پایین",en:"Three Inside Down",type:"bearish",group:"triple",rel:4,tf:"روزانه",
+desc:"هارامی نزولی + کندل سوم که پایین‌تر از کندل اول می‌بندد.",
+trade:"ورود فروش در بسته شدن کندل سوم.",
+chips:["نزولی","قابل اعتماد","تأیید هارامی"],
+svg(){return wrap(c(40,82,25,22,85,G,16)+c(82,48,62,46,65,R)+c(122,65,85,62,88,R),175)}},
+
+{id:51,name:"سه خارج بالا",en:"Three Outside Up",type:"bullish",group:"triple",rel:4,tf:"روزانه",
+desc:"پوشا صعودی + کندل سوم صعودی. تأیید الگوی پوشا.",
+trade:"ورود در بسته شدن کندل سوم.",
+chips:["صعودی","تأیید پوشا","قوی"],
+svg(){return wrap(c(40,48,68,45,72,R)+c(82,70,25,22,73,G,16)+c(122,22,12,10,25,G),175)}},
+
+{id:52,name:"سه خارج پایین",en:"Three Outside Down",type:"bearish",group:"triple",rel:4,tf:"روزانه",
+desc:"پوشا نزولی + کندل سوم نزولی.",
+trade:"ورود فروش در بسته شدن کندل سوم.",
+chips:["نزولی","تأیید پوشا","قوی"],
+svg(){return wrap(c(40,52,32,29,55,G)+c(82,28,70,25,73,R,16)+c(122,72,88,69,92,R),175)}},
+
+{id:53,name:"سه روش صعودی",en:"Rising Three Methods",type:"bullish",group:"multi",rel:4,tf:"روزانه / هفتگی",
+desc:"کندل صعودی بزرگ، سه کندل کوچک نزولی، سپس کندل صعودی قوی. الگوی ادامه‌دهنده.",
+trade:"ورود خرید در بسته شدن کندل پنجم.",
+chips:["صعودی","ادامه روند","پنج کندله"],
+svg(){return wrap(c(25,85,20,17,88,G,14)+c(60,42,52,37,55,R,9)+c(82,52,62,59,65,R,9)+c(104,62,50,47,65,R,9)+c(140,45,12,9,48,G,14),175)}},
+
+{id:54,name:"سه روش نزولی",en:"Falling Three Methods",type:"bearish",group:"multi",rel:4,tf:"روزانه / هفتگی",
+desc:"کندل نزولی بزرگ، سه کندل کوچک صعودی، سپس کندل نزولی قوی.",
+trade:"ورود فروش در بسته شدن کندل پنجم.",
+chips:["نزولی","ادامه روند","پنج کندله"],
+svg(){return wrap(c(25,18,82,15,85,R,14)+c(60,68,55,52,72,G,9)+c(82,55,48,45,58,G,9)+c(104,48,42,39,51,G,9)+c(140,45,92,42,95,R,14),175)}},
+
+{id:55,name:"ستاره در اوج",en:"Star at Peak",type:"bearish",group:"triple",rel:3,tf:"روزانه",
+desc:"در انتهای روند صعودی، کندل اول صعودی، کندل دوم کوچک با گپ بالا، کندل سوم نزولی.",
+trade:"مشابه ستاره عصرگاهی. ورود فروش پس از کندل سوم.",
+chips:["نزولی","گپ بالا","انتهای صعود"],
+svg(){return wrap(c(35,78,28,25,82,G)+c(80,15,22,12,25,W,10)+c(125,28,75,22,78,R),175)}},
+
+{id:56,name:"ستاره در کف",en:"Star at Bottom",type:"bullish",group:"triple",rel:3,tf:"روزانه",
+desc:"در انتهای روند نزولی. مشابه ستاره صبحگاهی اما بدنه‌های کوچک‌تر.",
+trade:"ورود خرید پس از کندل سوم.",
+chips:["صعودی","گپ پایین","انتهای نزول"],
+svg(){return wrap(c(35,28,78,25,82,R)+c(80,92,85,82,95,W,10)+c(125,78,28,25,82,G),175)}},
+
+{id:57,name:"تری پوش اوت صعودی",en:"Mat Hold Bullish",type:"bullish",group:"multi",rel:3,tf:"روزانه",
+desc:"مشابه سه روش صعودی اما کندل‌های میانی همگی داخل بدنه کندل اول باقی می‌مانند.",
+trade:"ورود خرید در بسته شدن کندل آخر.",
+chips:["صعودی","ادامه روند","داخل بدنه"],
+svg(){return wrap(c(25,85,20,17,88,G,14)+c(60,35,42,32,48,R,9)+c(82,42,50,38,55,R,9)+c(104,50,38,35,55,G,9)+c(140,32,12,9,48,G,14),175)}},
+
+{id:58,name:"الگوی دلته صعودی",en:"Separating Lines Bullish",type:"bullish",group:"double",rel:3,tf:"روزانه",
+desc:"کندل نزولی، سپس کندل صعودی که دقیقاً در همان قیمت باز می‌شود. ادامه روند صعودی.",
+trade:"ورود خرید.",
+chips:["صعودی","باز شدن یکسان","ادامه روند"],
+svg(){return wrap(c(52,48,78,45,82,R)+c(95,48,18,15,52,G))}},
+
+{id:59,name:"الگوی دلته نزولی",en:"Separating Lines Bearish",type:"bearish",group:"double",rel:3,tf:"روزانه",
+desc:"کندل صعودی، سپس کندل نزولی که دقیقاً در همان قیمت باز می‌شود. ادامه نزول.",
+trade:"ورود فروش.",
+chips:["نزولی","باز شدن یکسان","ادامه روند"],
+svg(){return wrap(c(52,78,48,45,82,G)+c(95,78,48,45,82,R))}},
+
+{id:60,name:"سه ستاره در جنوب",en:"Three Stars in the South",type:"bullish",group:"triple",rel:3,tf:"روزانه",
+desc:"سه کندل نزولی کوچک‌تر از هم. سایه‌ها کوتاه‌تر می‌شوند. تضعیف فروشندگان.",
+trade:"در بسته شدن کندل سوم یا تأییدیه بعدی، ورود خرید.",
+chips:["صعودی","تضعیف نزول","تدریجی"],
+svg(){return wrap(c(38,28,78,22,85,R,15)+c(80,48,75,43,80,R,12)+c(122,60,80,57,83,R,9),175)}},
+
+{id:61,name:"شکاف بالا دو کلاغ",en:"Upside Gap Two Crows",type:"bearish",group:"triple",rel:4,tf:"روزانه",
+desc:"کندل صعودی بزرگ، سپس دو کندل نزولی که اولی با گپ بالاتر باز می‌شود.",
+trade:"اگر کندل چهارم زیر بسته شدن کندل اول بست، وارد فروش شوید.",
+chips:["نزولی","گپ","دو کلاغ"],
+svg(){return wrap(c(35,82,20,17,85,G,14)+c(82,8,25,5,28,R)+c(122,22,38,19,42,R),175)}},
+
+{id:62,name:"شکاف بالا تاسوکی",en:"Upside Tasuki Gap",type:"bullish",group:"triple",rel:3,tf:"روزانه",
+desc:"دو کندل صعودی با گپ، سپس کندل نزولی که نمی‌تواند گپ را پر کند.",
+trade:"ورود خرید در انتهای کندل نزولی سوم.",
+chips:["صعودی","ادامه روند","گپ حفظ شده"],
+svg(){return wrap(c(35,88,58,55,92,G)+c(78,42,18,15,48,G)+c(122,20,38,17,42,R),175)}},
+
+{id:63,name:"شکاف پایین تاسوکی",en:"Downside Tasuki Gap",type:"bearish",group:"triple",rel:3,tf:"روزانه",
+desc:"دو کندل نزولی با گپ، سپس کندل صعودی که نمی‌تواند گپ را پر کند.",
+trade:"ورود فروش در انتهای کندل صعودی سوم.",
+chips:["نزولی","ادامه روند","گپ پر نشده"],
+svg(){return wrap(c(35,22,55,19,58,R)+c(78,65,88,62,92,R)+c(122,85,68,65,88,G),175)}},
+
+{id:64,name:"سه رودخانه",en:"Unique Three River",type:"bullish",group:"triple",rel:3,tf:"روزانه",
+desc:"کندل نزولی بزرگ، کندل چکش به کف جدید، کندل صعودی کوچک. الگوی نادر.",
+trade:"ورود خرید. حد ضرر زیر کف کندل دوم.",
+chips:["صعودی","نادر","کف جدید"],
+svg(){return wrap(c(35,25,78,22,82,R,15)+c(80,75,62,58,98,R)+c(122,65,52,50,68,G),175)}},
+
+{id:65,name:"بلوغ یافته",en:"Deliberation",type:"bearish",group:"triple",rel:3,tf:"روزانه",
+desc:"سه کندل صعودی اما سومی بسیار کوچک‌تر است. کاهش قدرت خریداران.",
+trade:"در صورت تأیید کندل نزولی بعدی، ورود فروش.",
+chips:["نزولی","تضعیف صعود","هشدار"],
+svg(){return wrap(c(35,85,42,38,88,G,14)+c(78,38,18,14,42,G,14)+c(122,15,8,5,18,G,9),175)}},
+
+{id:66,name:"ادامه دهنده شکاف",en:"Gap Continuation",type:"bullish",group:"double",rel:3,tf:"روزانه",
+desc:"دو کندل صعودی با یک شکاف قیمتی بین آن‌ها. ادامه قوی روند صعودی.",
+trade:"ورود خرید. شکاف به عنوان حمایت عمل می‌کند.",
+chips:["صعودی","ادامه روند","شکاف حمایتی"],
+svg(){return wrap(c(52,85,55,52,88,G)+c(100,42,22,19,48,G))}},
+
+{id:67,name:"رکود در صعود",en:"Bullish Stall",type:"bearish",group:"triple",rel:2,tf:"روزانه",
+desc:"سه کندل صعودی که هر بار کوچک‌تر می‌شوند و در نزدیکی اوج بسته می‌شوند.",
+trade:"هشدار بازگشت. منتظر تأییدیه باشید.",
+chips:["هشدار نزول","ادامه صعود","ضعیف شدن"],
+svg(){return wrap(c(38,88,42,35,92,G,15)+c(80,42,22,18,48,G,13)+c(122,22,16,12,26,G,11),175)}},
+
+{id:68,name:"سه در صعود",en:"Three Drives Up",type:"bearish",group:"multi",rel:3,tf:"روزانه",
+desc:"سه موج صعودی متوالی که هر بار ضعیف‌تر می‌شوند. نشانه اتمام نیروی خریداران.",
+trade:"در اوج سومین موج، ورود فروش.",
+chips:["نزولی","سه موج","اتمام صعود"],
+svg(){return wrap(c(28,95,65,62,98,G,10)+c(68,55,32,28,58,G,10)+c(108,28,10,8,32,G,10)+arr(148,78,false,R),175)}},
+
+{id:69,name:"سه در نزول",en:"Three Drives Down",type:"bullish",group:"multi",rel:3,tf:"روزانه",
+desc:"سه موج نزولی که هر بار ضعیف‌تر می‌شوند. نشانه اتمام فشار فروش.",
+trade:"در کف سومین موج، ورود خرید.",
+chips:["صعودی","سه موج","اتمام نزول"],
+svg(){return wrap(c(28,25,58,22,62,R,10)+c(68,58,85,55,88,R,10)+c(108,88,108,85,112,R,10)+arr(148,48,true,G),175)}},
+
+{id:70,name:"کندل نرده‌ای",en:"Ladder Bottom",type:"bullish",group:"multi",rel:4,tf:"روزانه",
+desc:"سه کندل نزولی بزرگ با سایه‌های بالایی رو به رشد، سپس کندل دوجی و کندل صعودی. نشانه تغییر روند.",
+trade:"ورود خرید در بسته شدن کندل پنجم.",
+chips:["صعودی","قوی","پنج کندله"],
+svg(){return wrap(c(22,22,55,18,58,R,13)+c(55,55,78,52,82,R,12)+c(88,78,95,75,98,R,11)+doji(115,90)+c(148,85,52,48,90,G,12),175)}},
+
+// ═══ 71-100: ADVANCED PATTERNS ═══
+{id:71,name:"الگوی دوجی حلقه",en:"Ring Doji",type:"neutral",group:"single",rel:3,tf:"روزانه",
+desc:"دوجی با سایه‌های بسیار کوتاه در دو طرف. بازار در حال استراحت است.",
+trade:"انتظار برای شکست در یک طرف.",
+chips:["بی‌طرف","استراحت بازار","شکست احتمالی"],
+svg(){return wrap(`<rect x="73" y="60" width="15" height="3" fill="${W}" rx="1"/>
+<line x1="80" y1="48" x2="80" y2="60" stroke="${W}" stroke-width="1.5"/>
+<line x1="80" y1="63" x2="80" y2="75" stroke="${W}" stroke-width="1.5"/>`)}},
+
+{id:72,name:"پرچم گاوی",en:"Bullish Flag",type:"bullish",group:"multi",rel:4,tf:"روزانه / ۴ ساعته",
+desc:"میل پرچم صعودی قوی، سپس چند کندل در کانال نزولی کوچک. ادامه صعود.",
+trade:"ورود خرید در شکست کانال پرچم به بالا.",
+chips:["صعودی","ادامه روند","پرچم"],
+svg(){return wrap(c(22,95,50,47,98,G,14)+c(55,38,45,42,48,R,9)+c(75,45,52,49,55,R,9)+c(95,52,60,57,62,R,9)+c(145,48,12,8,52,G,14),175)}},
+
+{id:73,name:"پرچم خرسی",en:"Bearish Flag",type:"bearish",group:"multi",rel:4,tf:"روزانه / ۴ ساعته",
+desc:"میل پرچم نزولی قوی، سپس چند کندل در کانال صعودی کوچک. ادامه نزول.",
+trade:"ورود فروش در شکست کانال پرچم به پایین.",
+chips:["نزولی","ادامه روند","پرچم"],
+svg(){return wrap(c(22,12,55,8,58,R,14)+c(55,68,62,58,72,G,9)+c(75,62,55,52,65,G,9)+c(95,55,48,45,58,G,9)+c(145,65,95,92,68,R,14),175)}},
+
+{id:74,name:"ستاره تیرانداز دوجی",en:"Doji Shooting Star",type:"bearish",group:"single",rel:4,tf:"روزانه",
+desc:"دوجی با سایه بالایی بسیار بلند. نشانه تردید در اوج همراه با فشار فروش.",
+trade:"در انتهای صعود، ورود فروش با تأیید کندل بعدی.",
+chips:["نزولی","دوجی","سایه بلند بالا"],
+svg(){return wrap(`<rect x="74" y="78" width="13" height="3" fill="${R}" rx="1"/>
+<line x1="80" y1="18" x2="80" y2="78" stroke="${R}" stroke-width="1.5"/>
+<line x1="80" y1="81" x2="80" y2="88" stroke="${R}" stroke-width="1.5"/>
+${arr(105,75,false,R)}`)}},
+
+{id:75,name:"گپ صعودی ادامه‌دهنده",en:"Runaway Bullish Gap",type:"bullish",group:"double",rel:4,tf:"روزانه",
+desc:"در میانه روند صعودی، گپ بزرگ صعودی رخ می‌دهد. شتاب روند افزایش یافته.",
+trade:"ورود خرید. گپ حمایت می‌کند.",
+chips:["صعودی","شتاب بالا","میانه روند"],
+svg(){return wrap(c(52,82,48,45,85,G)+c(100,35,12,8,38,G))}},
+
+{id:76,name:"گپ نزولی ادامه‌دهنده",en:"Runaway Bearish Gap",type:"bearish",group:"double",rel:4,tf:"روزانه",
+desc:"در میانه روند نزولی، گپ بزرگ نزولی رخ می‌دهد. شتاب نزول بیشتر شده.",
+trade:"ورود فروش. گپ مقاومت می‌کند.",
+chips:["نزولی","شتاب بالا","میانه روند"],
+svg(){return wrap(c(52,22,55,18,58,R)+c(100,78,95,92,82,R))}},
+
+{id:77,name:"چکش برعکس ماروبوزو",en:"Shaved Bottom",type:"bullish",group:"single",rel:3,tf:"روزانه",
+desc:"کندل صعودی بدون سایه پایینی. خریداران از پایین‌ترین قیمت بازار را کنترل کردند.",
+trade:"ورود خرید. قدرت خرید بالا.",
+chips:["صعودی","بدون سایه پایین","قوی"],
+svg(){return wrap(c(80,45,18,42,18,G,15)+`<line x1="80" y1="45" x2="80" y2="22" stroke="${G}" stroke-width="1.5"/>`)}},
+
+{id:78,name:"ستاره تیرانداز ماروبوزو",en:"Shaved Top",type:"bearish",group:"single",rel:3,tf:"روزانه",
+desc:"کندل نزولی بدون سایه بالایی. فروشندگان از بالاترین قیمت بازار را کنترل کردند.",
+trade:"ورود فروش.",
+chips:["نزولی","بدون سایه بالا","قوی"],
+svg(){return wrap(c(80,18,85,18,90,R,15)+`<line x1="80" y1="85" x2="80" y2="105" stroke="${R}" stroke-width="1.5"/>`)}},
+
+{id:79,name:"خط جلسه سفید",en:"White Meeting Lines",type:"bullish",group:"double",rel:3,tf:"روزانه",
+desc:"کندل نزولی، سپس کندل صعودی که در همان سطح بسته می‌شود. احتمال بازگشت.",
+trade:"نیاز به تأیید. در صورت صعودی بودن کندل سوم، ورود خرید.",
+chips:["صعودی","بسته شدن برابر","تأیید لازم"],
+svg(){return wrap(c(52,28,68,25,72,R)+c(95,95,68,65,98,G)+`<line x1="35" y1="68" x2="115" y2="68" stroke="${A}" stroke-width="1" stroke-dasharray="3,3"/>`)}},
+
+{id:80,name:"خط جلسه سیاه",en:"Black Meeting Lines",type:"bearish",group:"double",rel:3,tf:"روزانه",
+desc:"کندل صعودی، سپس کندل نزولی که در همان سطح بسته می‌شود.",
+trade:"نیاز به تأیید.",
+chips:["نزولی","بسته شدن برابر","تأیید لازم"],
+svg(){return wrap(c(52,72,28,25,76,G)+c(95,22,52,18,55,R)+`<line x1="35" y1="52" x2="115" y2="52" stroke="${A}" stroke-width="1" stroke-dasharray="3,3"/>`)}},
+
+// ═══ 81-110: MORE ADVANCED ═══
+{id:81,name:"الگوی ۳ مثلث",en:"Three Inside Triangle",type:"neutral",group:"triple",rel:3,tf:"روزانه / هفتگی",
+desc:"سه کندل با High های پایین‌تر و Low های بالاتر. بازار در حال تراکم است.",
+trade:"منتظر شکست باشید. ورود در جهت شکست.",
+chips:["بی‌طرف","تراکم","شکست"],
+svg(){return wrap(c(38,25,92,22,95,W)+c(80,38,78,35,82,W,12)+c(122,48,65,45,68,W,9),175)}},
+
+{id:82,name:"فرار صعودی",en:"Bullish Escape",type:"bullish",group:"double",rel:4,tf:"روزانه",
+desc:"کندل نزولی بزرگ، سپس کندل صعودی که از محدوده کندل اول فرار می‌کند.",
+trade:"ورود خرید.",
+chips:["صعودی","شکست","قوی"],
+svg(){return wrap(c(52,25,78,22,82,R)+c(95,80,22,18,85,G,16))}},
+
+{id:83,name:"فرار نزولی",en:"Bearish Escape",type:"bearish",group:"double",rel:4,tf:"روزانه",
+desc:"کندل صعودی بزرگ، سپس کندل نزولی که از محدوده کندل اول فرار می‌کند.",
+trade:"ورود فروش.",
+chips:["نزولی","شکست","قوی"],
+svg(){return wrap(c(52,78,25,22,82,G)+c(95,22,78,15,82,R,16))}},
+
+{id:84,name:"سایه بلند صعودی",en:"Long Lower Shadow",type:"bullish",group:"single",rel:3,tf:"روزانه",
+desc:"کندلی با سایه پایینی بسیار بلند. در پایین قیمت حمایت قوی وجود دارد.",
+trade:"در کف روند، سیگنال خرید.",
+chips:["صعودی","حمایت قوی","سایه بلند"],
+svg(){return wrap(c(80,42,52,38,100,G))}},
+
+{id:85,name:"سایه بلند نزولی",en:"Long Upper Shadow",type:"bearish",group:"single",rel:3,tf:"روزانه",
+desc:"کندلی با سایه بالایی بسیار بلند. در بالا مقاومت قوی وجود دارد.",
+trade:"در سقف روند، سیگنال فروش.",
+chips:["نزولی","مقاومت قوی","سایه بلند"],
+svg(){return wrap(c(80,50,65,22,68,R))}},
+
+{id:86,name:"گپ صعودی محک",en:"Bullish Benchmark Gap",type:"bullish",group:"double",rel:4,tf:"روزانه / هفتگی",
+desc:"گپ صعودی بزرگ که با یک کندل صعودی کوچک بسته می‌شود. گپ به عنوان حمایت عمل می‌کند.",
+trade:"ورود خرید. حد ضرر زیر گپ.",
+chips:["صعودی","گپ حمایتی","قوی"],
+svg(){return wrap(c(52,88,55,52,92,G)+c(100,38,28,25,42,G,8))}},
+
+{id:87,name:"گپ نزولی محک",en:"Bearish Benchmark Gap",type:"bearish",group:"double",rel:4,tf:"روزانه / هفتگی",
+desc:"گپ نزولی بزرگ. گپ به عنوان مقاومت عمل می‌کند.",
+trade:"ورود فروش. حد ضرر بالای گپ.",
+chips:["نزولی","گپ مقاومتی","قوی"],
+svg(){return wrap(c(52,22,48,18,52,R)+c(100,72,85,68,88,R,8))}},
+
+{id:88,name:"کندل آبی",en:"Blue Candle",type:"bullish",group:"single",rel:2,tf:"همه تایم‌فریم‌ها",
+desc:"اصطلاح عمومی برای کندل صعودی متوسط. نشانه قدرت خریداران.",
+trade:"در روند صعودی، تأیید روند.",
+chips:["صعودی","متوسط","رایج"],
+svg(){return wrap(c(80,38,78,35,82,B,15))}},
+
+{id:89,name:"صلیب هارامی صعودی",en:"Bullish Harami Cross",type:"bullish",group:"double",rel:4,tf:"روزانه",
+desc:"کندل نزولی بزرگ، سپس دوجی کوچک کاملاً درون بدنه آن. تردید پس از فروش.",
+trade:"ورود خرید با تأیید کندل سوم.",
+chips:["صعودی","دوجی","تردید"],
+svg(){return wrap(c(52,25,88,22,92,R,18)+doji(100,58))}},
+
+{id:90,name:"صلیب هارامی نزولی",en:"Bearish Harami Cross",type:"bearish",group:"double",rel:4,tf:"روزانه",
+desc:"کندل صعودی بزرگ، سپس دوجی کوچک درون بدنه آن.",
+trade:"ورود فروش با تأیید کندل سوم.",
+chips:["نزولی","دوجی","تردید"],
+svg(){return wrap(c(52,88,25,22,92,G,18)+doji(100,52))}},
+
+{id:91,name:"سه کندل ضربدر",en:"Tri-Star Bullish",type:"bullish",group:"triple",rel:5,tf:"روزانه / هفتگی",
+desc:"سه دوجی متوالی در انتهای نزول. تردید کامل و بازگشت احتمالی قوی.",
+trade:"ورود خرید پس از سه دوجی در کف.",
+chips:["صعودی","نادر","سه دوجی","بسیار قوی"],
+svg(){return wrap(doji(38,92)+doji(80,95)+doji(122,88),175)}},
+
+{id:92,name:"سه کندل ضربدر نزولی",en:"Tri-Star Bearish",type:"bearish",group:"triple",rel:5,tf:"روزانه / هفتگی",
+desc:"سه دوجی متوالی در انتهای صعود. بازگشت احتمالی قوی.",
+trade:"ورود فروش پس از سه دوجی در سقف.",
+chips:["نزولی","نادر","سه دوجی","بسیار قوی"],
+svg(){return wrap(doji(38,22)+doji(80,18)+doji(122,25),175)}},
+
+{id:93,name:"الگوی سه گانه داخلی",en:"Inside Three",type:"neutral",group:"triple",rel:3,tf:"روزانه",
+desc:"سه کندل که هر کدام درون بدنه کندل قبلی قرار می‌گیرند. تراکم قبل از حرکت.",
+trade:"منتظر شکست به هر طرف باشید.",
+chips:["بی‌طرف","تراکم","انرژی انباشته"],
+svg(){return wrap(c(38,22,88,19,92,W,16)+c(80,38,72,35,75,W,12)+c(122,48,62,45,65,W,8),175)}},
+
+{id:94,name:"کوه دوگانه",en:"Double Top Candle",type:"bearish",group:"multi",rel:4,tf:"روزانه / هفتگی",
+desc:"دو قله قیمتی در یک سطح. سقف دوگانه کندلی. نشانه عدم توانایی برای صعود بیشتر.",
+trade:"ورود فروش در شکست خط گردن.",
+chips:["نزولی","دو سقف","کلاسیک"],
+svg(){return wrap(c(30,52,18,15,55,G,11)+c(75,55,22,18,58,W,10)+c(120,52,20,17,55,G,11)+arr(155,85,false,R),175)}},
+
+{id:95,name:"دره دوگانه",en:"Double Bottom Candle",type:"bullish",group:"multi",rel:4,tf:"روزانه / هفتگی",
+desc:"دو کف قیمتی در یک سطح. کف دوگانه کندلی. نشانه حمایت قوی.",
+trade:"ورود خرید در شکست خط گردن.",
+chips:["صعودی","دو کف","کلاسیک"],
+svg(){return wrap(c(30,78,95,78,98,R,11)+c(75,88,78,75,92,W,10)+c(120,80,95,80,98,R,11)+arr(155,45,true,G),175)}},
+
+{id:96,name:"سایه بالا-پایین",en:"High-Low Shadow",type:"neutral",group:"single",rel:2,tf:"همه تایم‌فریم‌ها",
+desc:"کندلی با سایه بسیار بلند در هر دو طرف اما بدنه در وسط. نبرد شدید.",
+trade:"با الگوهای دیگر ترکیب کنید.",
+chips:["بی‌طرف","نبرد","نوسان"],
+svg(){return wrap(c(80,52,68,12,108,W))}},
+
+{id:97,name:"رالی صعودی",en:"Bullish Rally",type:"bullish",group:"multi",rel:3,tf:"روزانه",
+desc:"چند کندل صعودی متوالی که موج صعودی را تشکیل می‌دهند.",
+trade:"ورود خرید در اصلاح.",
+chips:["صعودی","موج","ادامه"],
+svg(){return wrap(c(25,105,78,75,108,G,10)+c(58,70,45,42,73,G,10)+c(91,40,18,15,43,G,10)+c(124,18,8,5,22,G,10),175)}},
+
+{id:98,name:"ریزش نزولی",en:"Bearish Sell-off",type:"bearish",group:"multi",rel:3,tf:"روزانه",
+desc:"چند کندل نزولی متوالی. فشار فروش مداوم.",
+trade:"ورود فروش در هر برگشت.",
+chips:["نزولی","موج","ادامه"],
+svg(){return wrap(c(25,18,55,15,58,R,10)+c(58,58,82,55,85,R,10)+c(91,85,102,82,105,R,10)+c(124,102,115,112,118,R,10),175)}},
+
+{id:99,name:"الگوی بومرنگ",en:"Boomerang",type:"neutral",group:"double",rel:3,tf:"روزانه",
+desc:"کندل بزرگ، سپس کندل بزرگ در جهت مخالف که تقریباً به نقطه شروع برمی‌گردد.",
+trade:"نشانه تغییر سریع احساسات. تأیید لازم.",
+chips:["بازگشتی","احساسی","سریع"],
+svg(){return wrap(c(52,22,78,18,82,R)+c(95,80,25,22,85,G))}},
+
+{id:100,name:"خط حامی",en:"Support Line Candle",type:"bullish",group:"single",rel:3,tf:"روزانه / هفتگی",
+desc:"کندلی که دقیقاً روی سطح حمایت بسته می‌شود و نشانه قدرت سطح است.",
+trade:"ورود خرید روی حمایت.",
+chips:["صعودی","حمایت","سطح کلیدی"],
+svg(){return wrap(c(80,42,58,38,98,G)+`<line x1="40" y1="98" x2="120" y2="98" stroke="${A}" stroke-width="1.5" stroke-dasharray="5,3"/>`)}},
+
+// ═══ 101-130: SPECIALIZED ═══
+{id:101,name:"خط مقاومت",en:"Resistance Line Candle",type:"bearish",group:"single",rel:3,tf:"روزانه / هفتگی",
+desc:"کندلی که دقیقاً زیر سطح مقاومت بسته می‌شود.",
+trade:"ورود فروش زیر مقاومت.",
+chips:["نزولی","مقاومت","سطح کلیدی"],
+svg(){return wrap(c(80,52,72,22,78,R)+`<line x1="40" y1="22" x2="120" y2="22" stroke="${A}" stroke-width="1.5" stroke-dasharray="5,3"/>`)}},
+
+{id:102,name:"شمع بر روی میانگین",en:"MA Bounce Candle",type:"bullish",group:"single",rel:3,tf:"روزانه",
+desc:"کندل صعودی که از روی میانگین متحرک برگشته. تأیید قدرت MA.",
+trade:"ورود خرید روی میانگین متحرک.",
+chips:["صعودی","میانگین متحرک","تأیید"],
+svg(){return wrap(c(80,42,22,38,98,G)+`<path d="M 20,75 Q 60,65 80,98 Q 100,70 140,60" stroke="${B}" stroke-width="1.5" fill="none" stroke-dasharray="4,3"/>`)}},
+
+{id:103,name:"کندل پس از شکست",en:"Post-Breakout Candle",type:"bullish",group:"single",rel:4,tf:"روزانه",
+desc:"کندل صعودی قوی که پس از شکست مقاومت تشکیل می‌شود. ادامه صعود.",
+trade:"ورود خرید پس از شکست تأیید شده.",
+chips:["صعودی","شکست","ادامه"],
+svg(){return wrap(c(80,40,15,12,102,G,14)+`<line x1="30" y1="40" x2="130" y2="40" stroke="${A}" stroke-width="1.5" stroke-dasharray="5,3"/>`)}},
+
+{id:104,name:"کندل دژاوو",en:"Repeat Candle",type:"neutral",group:"double",rel:2,tf:"روزانه",
+desc:"دو کندل تقریباً یکسان در اندازه و جهت. بازار در حال تکرار رفتار است.",
+trade:"ادامه روند احتمالی.",
+chips:["بی‌طرف","تکرار","ادامه"],
+svg(){return wrap(c(52,35,75,32,78,G)+c(95,35,75,32,78,G))}},
+
+{id:105,name:"الگوی انفجار",en:"Explosion Pattern",type:"bullish",group:"double",rel:4,tf:"روزانه",
+desc:"یک کندل کوچک یا دوجی، سپس یک کندل صعودی بسیار بزرگ. انرژی انباشته آزاد شد.",
+trade:"ورود خرید در بسته شدن کندل بزرگ.",
+chips:["صعودی","انرژی آزاد","قوی"],
+svg(){return wrap(doji(52,65)+c(100,88,12,8,92,G,18))}},
+
+{id:106,name:"الگوی انفجار نزولی",en:"Bearish Explosion",type:"bearish",group:"double",rel:4,tf:"روزانه",
+desc:"یک کندل کوچک یا دوجی، سپس یک کندل نزولی بسیار بزرگ.",
+trade:"ورود فروش.",
+chips:["نزولی","انرژی آزاد","قوی"],
+svg(){return wrap(doji(52,52)+c(100,12,88,8,92,R,18))}},
+
+{id:107,name:"خستگی صعودی",en:"Bullish Exhaustion",type:"bearish",group:"triple",rel:3,tf:"روزانه",
+desc:"سه کندل صعودی متوالی که بسیار بلند هستند. بازار خسته شده و ممکن است برگردد.",
+trade:"هشدار. منتظر نشانه‌های بازگشت باشید.",
+chips:["هشدار","خستگی","احتیاط"],
+svg(){return wrap(c(38,92,28,25,95,G)+c(80,25,8,5,28,G)+c(122,8,2,1,12,G),175)}},
+
+{id:108,name:"خستگی نزولی",en:"Bearish Exhaustion",type:"bullish",group:"triple",rel:3,tf:"روزانه",
+desc:"سه کندل نزولی بلند متوالی. فروشندگان خسته شده‌اند.",
+trade:"هشدار برگشت. منتظر تأیید باشید.",
+chips:["هشدار","خستگی","احتیاط"],
+svg(){return wrap(c(38,18,75,15,78,R)+c(80,78,100,75,102,R)+c(122,102,118,115,122,R),175)}},
+
+{id:109,name:"دوجی بلند سیاه",en:"Long Black Doji",type:"bearish",group:"single",rel:3,tf:"روزانه",
+desc:"دوجی با سایه پایینی کوتاه و سایه بالایی بلند. فشار فروش از اوج.",
+trade:"در انتهای صعود، ورود فروش.",
+chips:["نزولی","دوجی","سایه بالا"],
+svg(){return wrap(`<rect x="74" y="72" width="13" height="3" fill="${R}" rx="1"/>
+<line x1="80" y1="25" x2="80" y2="72" stroke="${R}" stroke-width="1.5"/>
+<line x1="80" y1="75" x2="80" y2="85" stroke="${R}" stroke-width="1.5"/>`)}},
+
+{id:110,name:"دوجی بلند سفید",en:"Long White Doji",type:"bullish",group:"single",rel:3,tf:"روزانه",
+desc:"دوجی با سایه بالایی کوتاه و سایه پایینی بلند. حمایت از کف.",
+trade:"در انتهای نزول، ورود خرید.",
+chips:["صعودی","دوجی","سایه پایین"],
+svg(){return wrap(`<rect x="74" y="48" width="13" height="3" fill="${G}" rx="1"/>
+<line x1="80" y1="35" x2="80" y2="48" stroke="${G}" stroke-width="1.5"/>
+<line x1="80" y1="51" x2="80" y2="100" stroke="${G}" stroke-width="1.5"/>`)}},
+
+// ═══ 111-130 ═══
+{id:111,name:"الگوی ساعت شنی",en:"Hourglass",type:"neutral",group:"double",rel:3,tf:"روزانه",
+desc:"کندل نزولی بزرگ، سپس کندل صعودی با همان اندازه. جنگ مساوی.",
+trade:"منتظر جهت گیری بمانید.",
+chips:["بی‌طرف","جنگ","مساوی"],
+svg(){return wrap(c(52,22,78,18,82,R)+c(95,80,25,22,85,G))}},
+
+{id:112,name:"انگلفینگ سه گانه صعودی",en:"Triple Bullish Engulfing",type:"bullish",group:"triple",rel:5,tf:"روزانه / هفتگی",
+desc:"سه کندل صعودی متوالی که هر کدام کاملاً کندل قبلی را می‌پوشانند. قدرت خرید فوق‌العاده.",
+trade:"ورود خرید قوی.",
+chips:["صعودی","بسیار قوی","سه پوشش"],
+svg(){return wrap(c(38,55,75,52,78,R)+c(80,78,38,35,82,G,15)+c(122,35,8,5,38,G,18),175)}},
+
+{id:113,name:"انگلفینگ سه گانه نزولی",en:"Triple Bearish Engulfing",type:"bearish",group:"triple",rel:5,tf:"روزانه / هفتگی",
+desc:"سه کندل نزولی که هر کدام کندل قبلی را می‌پوشانند.",
+trade:"ورود فروش قوی.",
+chips:["نزولی","بسیار قوی","سه پوشش"],
+svg(){return wrap(c(38,38,58,35,62,G)+c(80,22,62,18,66,R,15)+c(122,68,98,95,102,R,18),175)}},
+
+{id:114,name:"کندل انعکاس",en:"Reflection Candle",type:"neutral",group:"double",rel:2,tf:"روزانه",
+desc:"دو کندل آینه‌ای که بدنه و سایه‌های یکسان اما جهت مخالف دارند.",
+trade:"منتظر کندل سوم برای تعیین جهت.",
+chips:["بی‌طرف","آینه","انعکاس"],
+svg(){return wrap(c(52,38,68,35,100,G)+c(95,68,38,12,72,R))}},
+
+{id:115,name:"اوج دوگانه کندلی",en:"Double Peak Candle",type:"bearish",group:"multi",rel:4,tf:"روزانه / هفتگی",
+desc:"دو سقف قیمتی کندلی در یک سطح. مقاومت قوی.",
+trade:"ورود فروش در سقف دوم.",
+chips:["نزولی","دو اوج","مقاومت قوی"],
+svg(){return wrap(c(30,38,18,15,42,G)+c(75,78,55,52,82,R,8)+c(120,38,20,17,42,G)+arr(155,85,false,R),175)}},
+
+{id:116,name:"کف دوگانه کندلی",en:"Double Valley Candle",type:"bullish",group:"multi",rel:4,tf:"روزانه / هفتگی",
+desc:"دو کف قیمتی کندلی در یک سطح. حمایت قوی.",
+trade:"ورود خرید در کف دوم.",
+chips:["صعودی","دو کف","حمایت قوی"],
+svg(){return wrap(c(30,88,95,92,98,R)+c(75,42,62,58,65,G,8)+c(120,88,95,92,98,R)+arr(155,45,true,G),175)}},
+
+{id:117,name:"ستاره شهابی دوجی بلند",en:"Long Doji Shooting Star",type:"bearish",group:"single",rel:4,tf:"روزانه",
+desc:"دوجی با سایه بالایی بسیار طویل. فشار فروش شدید از اوج.",
+trade:"ورود فروش با تأیید کندل بعدی.",
+chips:["نزولی","قوی","سایه بلند"],
+svg(){return wrap(`<rect x="74" y="82" width="13" height="3" fill="${R}" rx="1"/>
+<line x1="80" y1="8" x2="80" y2="82" stroke="${R}" stroke-width="1.5"/>
+<line x1="80" y1="85" x2="80" y2="92" stroke="${R}" stroke-width="1.5"/>
+${arr(108,75,false,R)}`)}},
+
+{id:118,name:"چکش طلایی",en:"Golden Hammer",type:"bullish",group:"single",rel:5,tf:"روزانه / هفتگی",
+desc:"چکش کامل با بدنه سبز، سایه پایینی بسیار بلند و بدون سایه بالایی. کامل‌ترین چکش.",
+trade:"ورود خرید مستقیم. یکی از قوی‌ترین سیگنال‌های تک‌کندله.",
+chips:["صعودی","بسیار قوی","چکش کامل"],
+svg(){return wrap(c(80,38,48,35,100,G)+arr(108,42,true,G))}},
+
+{id:119,name:"ستاره مرگ",en:"Death Star",type:"bearish",group:"single",rel:5,tf:"روزانه",
+desc:"ستاره تیرانداز کامل با بدنه قرمز و سایه بالایی بسیار بلند. بدون سایه پایینی.",
+trade:"ورود فروش مستقیم.",
+chips:["نزولی","بسیار قوی","ستاره کامل"],
+svg(){return wrap(c(80,72,82,18,86,R)+arr(108,85,false,R))}},
+
+{id:120,name:"سیستم صعودی ۵",en:"Five-Candle Bull System",type:"bullish",group:"multi",rel:4,tf:"روزانه / هفتگی",
+desc:"پنج کندل صعودی که هر کدام با اندازه بزرگ‌تری از قبلی باز می‌شوند. شتاب صعودی شدید.",
+trade:"ورود خرید در کندل پنجم. هشدار: ممکن است خستگی ایجاد شود.",
+chips:["صعودی","شتاب","پنج کندله"],
+svg(){return wrap(c(18,112,85,82,115,G,8)+c(48,78,55,52,82,G,10)+c(78,48,30,27,52,G,12)+c(108,25,15,12,28,G,14)+c(140,12,5,2,15,G,16),175)}},
+
+// ═══ 121-150 ═══
+{id:121,name:"پوشش کامل",en:"Complete Cover",type:"bullish",group:"double",rel:4,tf:"روزانه",
+desc:"کندل صعودی که نه تنها بدنه بلکه کل سایه‌های کندل نزولی قبلی را هم می‌پوشاند.",
+trade:"سیگنال خرید بسیار قوی. ورود فوری.",
+chips:["صعودی","پوشش کامل","قوی"],
+svg(){return wrap(c(52,38,62,35,65,R)+c(95,68,20,17,72,G,18))}},
+
+{id:122,name:"پوشش کامل نزولی",en:"Complete Bear Cover",type:"bearish",group:"double",rel:4,tf:"روزانه",
+desc:"کندل نزولی که کل کندل صعودی قبلی شامل سایه‌ها را می‌پوشاند.",
+trade:"ورود فروش فوری.",
+chips:["نزولی","پوشش کامل","قوی"],
+svg(){return wrap(c(52,58,40,37,62,G)+c(95,22,72,18,76,R,18))}},
+
+{id:123,name:"الگوی مرتفع",en:"Tower Top",type:"bearish",group:"multi",rel:4,tf:"روزانه / هفتگی",
+desc:"کندل‌های صعودی، سپس یک ناحیه تراکم در اوج، سپس کندل‌های نزولی. برج.",
+trade:"ورود فروش پس از تأیید نزول.",
+chips:["نزولی","برج","تراکم در اوج"],
+svg(){return wrap(c(22,88,45,42,92,G,11)+c(55,42,22,18,45,G,11)+c(80,20,22,17,25,W,9)+c(105,22,42,18,45,R,11)+c(135,45,82,78,88,R,11),175)}},
+
+{id:124,name:"الگوی دره",en:"Tower Bottom",type:"bullish",group:"multi",rel:4,tf:"روزانه / هفتگی",
+desc:"کندل‌های نزولی، ناحیه تراکم در کف، سپس کندل‌های صعودی. برج معکوس.",
+trade:"ورود خرید پس از تأیید صعود.",
+chips:["صعودی","برج معکوس","کف"],
+svg(){return wrap(c(22,22,62,18,66,R,11)+c(55,65,85,82,88,R,11)+c(80,88,85,82,92,W,9)+c(105,85,65,62,88,G,11)+c(135,62,28,25,66,G,11),175)}},
+
+{id:125,name:"پیچ و خم صعودی",en:"Bullish Twist",type:"bullish",group:"triple",rel:3,tf:"روزانه",
+desc:"کندل نزولی، کندل دوجی، کندل صعودی که بالاتر از کندل اول می‌بندد.",
+trade:"ورود خرید در بسته شدن کندل سوم.",
+chips:["صعودی","پیچ","بازگشت"],
+svg(){return wrap(c(38,28,72,25,76,R)+doji(80,65)+c(122,68,22,18,72,G),175)}},
+
+{id:126,name:"پیچ و خم نزولی",en:"Bearish Twist",type:"bearish",group:"triple",rel:3,tf:"روزانه",
+desc:"کندل صعودی، کندل دوجی، کندل نزولی که پایین‌تر از کندل اول می‌بندد.",
+trade:"ورود فروش در بسته شدن کندل سوم.",
+chips:["نزولی","پیچ","بازگشت"],
+svg(){return wrap(c(38,72,28,25,76,G)+doji(80,52)+c(122,25,72,18,76,R),175)}},
+
+{id:127,name:"کندل مرکزی",en:"Center Candle",type:"neutral",group:"single",rel:2,tf:"روزانه",
+desc:"کندلی که دقیقاً در وسط محدوده روز معامله می‌شود. هیچ جانبی برنده نیست.",
+trade:"انتظار برای سیگنال بعدی.",
+chips:["بی‌طرف","وسط","انتظار"],
+svg(){return wrap(c(80,45,75,22,98,W))}},
+
+{id:128,name:"الگوی تیغ",en:"Blade Pattern",type:"bearish",group:"double",rel:3,tf:"روزانه",
+desc:"کندل صعودی با سایه بالایی بلند، سپس کندل نزولی. مانند تیغ که قیمت را برش می‌دهد.",
+trade:"ورود فروش با تأیید.",
+chips:["نزولی","تیغ","برش"],
+svg(){return wrap(c(52,65,28,12,68,G)+c(95,25,72,18,75,R))}},
+
+{id:129,name:"دوجی کامل",en:"Perfect Doji",type:"neutral",group:"single",rel:3,tf:"روزانه / هفتگی",
+desc:"دوجی با سایه‌های دقیقاً یکسان در هر دو طرف. تعادل کامل قدرت.",
+trade:"بازار در تعادل کامل. کندل بعدی جهت را تعیین می‌کند.",
+chips:["بی‌طرف","تعادل کامل","تقارن"],
+svg(){return wrap(`<rect x="74" y="61" width="13" height="3" fill="${W}" rx="1"/>
+<line x1="80" y1="28" x2="80" y2="61" stroke="${W}" stroke-width="1.5"/>
+<line x1="80" y1="64" x2="80" y2="97" stroke="${W}" stroke-width="1.5"/>`)}},
+
+{id:130,name:"ترس و طمع",en:"Fear & Greed",type:"neutral",group:"double",rel:3,tf:"روزانه",
+desc:"کندل بزرگ در یک جهت، سپس کندل بزرگ در جهت مخالف. احساسات بازار بی‌ثبات است.",
+trade:"احتیاط. بازار ناپایدار است.",
+chips:["بی‌طرف","احساسی","ناپایدار"],
+svg(){return wrap(c(52,22,72,18,76,R)+c(95,75,28,25,78,G))}},
+
+{id:131,name:"موج الیوت صعودی",en:"Elliott Wave Up",type:"bullish",group:"multi",rel:4,tf:"روزانه / هفتگی",
+desc:"الگوی پنج موج صعودی. موج اول، سوم و پنجم صعودی. موج دوم و چهارم اصلاحی.",
+trade:"ورود خرید در ابتدای موج سوم. هدف اوج موج پنجم.",
+chips:["صعودی","پنج موج","الیوت"],
+svg(){return wrap(c(18,108,78,75,112,G,9)+c(48,68,88,65,92,R,8)+c(78,85,35,32,88,G,10)+c(108,30,50,47,32,R,8)+c(138,48,8,5,52,G,11),175)}},
+
+{id:132,name:"موج الیوت نزولی",en:"Elliott Wave Down",type:"bearish",group:"multi",rel:4,tf:"روزانه / هفتگی",
+desc:"الگوی پنج موج نزولی. نشانه ادامه روند نزولی.",
+trade:"ورود فروش در ابتدای موج سوم نزولی.",
+chips:["نزولی","پنج موج","الیوت"],
+svg(){return wrap(c(18,18,68,15,72,R,9)+c(48,72,48,45,76,G,8)+c(78,45,88,85,48,R,10)+c(108,92,68,65,96,G,8)+c(138,65,102,98,68,R,11),175)}},
+
+{id:133,name:"تله خرس",en:"Bear Trap",type:"bullish",group:"multi",rel:4,tf:"روزانه",
+desc:"شکست کاذب به پایین، سپس بازگشت سریع بالا. خرس‌ها در تله افتادند.",
+trade:"ورود خرید بلافاصله پس از بازگشت.",
+chips:["صعودی","تله","شکست کاذب"],
+svg(){return wrap(c(35,52,88,85,92,R)+c(80,92,75,72,98,G,10)+c(125,72,28,25,78,G,14)+arr(155,38,true,G),175)}},
+
+{id:134,name:"تله گاو",en:"Bull Trap",type:"bearish",group:"multi",rel:4,tf:"روزانه",
+desc:"شکست کاذب به بالا، سپس بازگشت سریع پایین. گاوها در تله افتادند.",
+trade:"ورود فروش بلافاصله پس از بازگشت.",
+chips:["نزولی","تله","شکست کاذب"],
+svg(){return wrap(c(35,62,22,18,66,G)+c(80,18,35,12,42,R,10)+c(125,38,82,78,42,R,14)+arr(155,92,false,R),175)}},
+
+{id:135,name:"سیگنال پاپیون",en:"Butterfly Signal",type:"neutral",group:"triple",rel:3,tf:"روزانه",
+desc:"کندل بزرگ، سپس کندل کوچک در وسط، سپس کندل بزرگ در جهت مخالف اول.",
+trade:"بازگشت قیمتی. ورود در جهت کندل سوم.",
+chips:["بازگشتی","پروانه","متقارن"],
+svg(){return wrap(c(35,22,72,18,76,R)+c(80,62,58,55,65,W,9)+c(125,72,22,18,76,G),175)}},
+
+{id:136,name:"کف صعودی فنجان",en:"Cup Bottom",type:"bullish",group:"multi",rel:4,tf:"روزانه / هفتگی",
+desc:"کندل‌هایی که شکل فنجان U را تشکیل می‌دهند. کف گرد و بازگشت صعودی.",
+trade:"ورود خرید در لبه سمت راست فنجان.",
+chips:["صعودی","فنجان","بازگشت تدریجی"],
+svg(){return wrap(c(18,22,62,18,66,R,9)+c(48,65,85,82,88,R,9)+c(78,88,98,95,102,R,8)+c(108,88,75,72,92,G,9)+c(138,52,22,18,56,G,9),175)}},
+
+{id:137,name:"اوج صعودی دسته فنجان",en:"Cup & Handle Top",type:"bullish",group:"multi",rel:5,tf:"روزانه / هفتگی",
+desc:"فنجان کامل به همراه دسته کوچک نزولی. یکی از قوی‌ترین الگوهای ادامه‌دهنده صعودی.",
+trade:"ورود خرید در شکست دسته به بالا.",
+chips:["صعودی","فنجان و دسته","بسیار قوی"],
+svg(){return wrap(c(18,22,62,18,66,R,9)+c(48,65,88,85,92,R,9)+c(78,88,55,52,92,G,9)+c(108,52,35,32,56,G,9)+c(138,35,42,38,48,R,8)+c(158,42,18,15,46,G,10),175)}},
+
+{id:138,name:"واگرایی صعودی",en:"Bullish Divergence",type:"bullish",group:"multi",rel:4,tf:"روزانه / ۴ ساعته",
+desc:"قیمت کف جدید می‌سازد اما اندیکاتور کف جدید نمی‌سازد. نشانه تضعیف فشار فروش.",
+trade:"ورود خرید در کف دوم با تأیید کندل صعودی.",
+chips:["صعودی","واگرایی","اندیکاتور"],
+svg(){return wrap(c(30,58,95,92,98,R)+c(75,68,78,75,72,W,8)+c(120,62,88,85,92,R)+arr(155,48,true,G),175)}},
+
+{id:139,name:"واگرایی نزولی",en:"Bearish Divergence",type:"bearish",group:"multi",rel:4,tf:"روزانه / ۴ ساعته",
+desc:"قیمت سقف جدید می‌سازد اما اندیکاتور سقف جدید نمی‌سازد.",
+trade:"ورود فروش در سقف دوم با تأیید کندل نزولی.",
+chips:["نزولی","واگرایی","اندیکاتور"],
+svg(){return wrap(c(30,52,18,15,56,G)+c(75,42,38,35,46,W,8)+c(120,48,15,12,52,G)+arr(155,85,false,R),175)}},
+
+{id:140,name:"موج B صعودی",en:"Wave B Bullish",type:"bullish",group:"multi",rel:3,tf:"روزانه",
+desc:"اصلاح ABC. موج B صعودی پس از موج A نزولی. ادامه روند اصلی صعودی.",
+trade:"ورود خرید در پایان موج B.",
+chips:["صعودی","ABC","اصلاح"],
+svg(){return wrap(c(22,22,68,18,72,R,9)+c(55,72,42,38,76,G,10)+c(88,38,78,75,42,R,9)+c(122,82,38,35,86,G,12),175)}},
+
+{id:141,name:"موج C نزولی",en:"Wave C Bearish",type:"bearish",group:"multi",rel:3,tf:"روزانه",
+desc:"در الگوی ABC نزولی، موج C آخرین و معمولاً قوی‌ترین موج نزولی است.",
+trade:"ورود فروش در آغاز موج C.",
+chips:["نزولی","ABC","موج C"],
+svg(){return wrap(c(22,78,22,18,82,G,9)+c(55,18,52,48,22,R,10)+c(88,55,28,25,58,G,9)+c(122,25,92,88,28,R,12),175)}},
+
+{id:142,name:"کندل شمشیر",en:"Sword Candle",type:"bullish",group:"single",rel:4,tf:"روزانه",
+desc:"کندل صعودی با سایه پایینی بسیار بلند و بدنه کوچک در بالا. مانند شمشیر.",
+trade:"ورود خرید. حمایت قوی در پایین.",
+chips:["صعودی","سایه بلند","شمشیر"],
+svg(){return wrap(c(80,32,42,28,102,G)+arr(108,38,true,G))}},
+
+{id:143,name:"کندل شمشیر نزولی",en:"Inverted Sword",type:"bearish",group:"single",rel:4,tf:"روزانه",
+desc:"کندل نزولی با سایه بالایی بسیار بلند. مقاومت قوی در بالا.",
+trade:"ورود فروش.",
+chips:["نزولی","سایه بلند","مقاومت"],
+svg(){return wrap(c(80,52,62,22,68,R)+arr(108,75,false,R))}},
+
+{id:144,name:"اوج انرژی",en:"Energy Peak",type:"bearish",group:"triple",rel:4,tf:"روزانه",
+desc:"کندل صعودی خیلی بلند، کندل کوچک، کندل نزولی بلند. انرژی به اوج رسید و بازگشت.",
+trade:"ورود فروش در بسته شدن کندل نزولی.",
+chips:["نزولی","اوج انرژی","بازگشت"],
+svg(){return wrap(c(38,82,8,5,86,G,14)+c(80,6,14,3,18,W,9)+c(122,12,78,75,16,R,14),175)}},
+
+{id:145,name:"کف انرژی",en:"Energy Bottom",type:"bullish",group:"triple",rel:4,tf:"روزانه",
+desc:"کندل نزولی خیلی بلند، کندل کوچک، کندل صعودی بلند.",
+trade:"ورود خرید در بسته شدن کندل صعودی.",
+chips:["صعودی","کف انرژی","بازگشت"],
+svg(){return wrap(c(38,12,88,8,92,R,14)+c(80,90,98,88,102,W,9)+c(122,100,22,18,104,G,14),175)}},
+
+{id:146,name:"شکست مثلث صعودی",en:"Ascending Triangle Break",type:"bullish",group:"multi",rel:5,tf:"روزانه / هفتگی",
+desc:"مثلث صعودی با High های یکسان و Low های بالاتر. شکست به بالا.",
+trade:"ورود خرید در شکست سقف مثلث.",
+chips:["صعودی","مثلث","شکست"],
+svg(){return wrap(c(20,38,22,18,42,G,8)+c(50,38,35,32,42,R,8)+c(80,38,28,25,42,G,8)+c(110,38,32,28,42,R,7)+c(140,38,8,5,42,G,12)+`<line x1="15" y1="38" x2="155" y2="38" stroke="${A}" stroke-width="1" stroke-dasharray="4,3"/>`,175)}},
+
+{id:147,name:"شکست مثلث نزولی",en:"Descending Triangle Break",type:"bearish",group:"multi",rel:5,tf:"روزانه / هفتگی",
+desc:"مثلث نزولی با Low های یکسان و High های پایین‌تر. شکست به پایین.",
+trade:"ورود فروش در شکست کف مثلث.",
+chips:["نزولی","مثلث","شکست"],
+svg(){return wrap(c(20,75,92,88,95,R,8)+c(50,68,92,88,95,G,8)+c(80,55,92,88,95,R,8)+c(110,48,92,88,95,G,7)+c(140,38,92,88,95,R,12)+`<line x1="15" y1="92" x2="155" y2="92" stroke="${A}" stroke-width="1" stroke-dasharray="4,3"/>`,175)}},
+
+{id:148,name:"پوشش شرقی",en:"Eastern Cover",type:"bullish",group:"triple",rel:3,tf:"روزانه",
+desc:"الگوی ژاپنی نادر: کندل نزولی، کندل دوجی، کندل صعودی که کاملاً کندل اول را می‌پوشاند.",
+trade:"ورود خرید قوی.",
+chips:["صعودی","نادر","ژاپنی"],
+svg(){return wrap(c(35,28,75,25,78,R)+doji(80,70)+c(125,78,18,15,82,G,18),175)}},
+
+{id:149,name:"پوشش غربی",en:"Western Cover",type:"bearish",group:"triple",rel:3,tf:"روزانه",
+desc:"الگوی نادر: کندل صعودی، کندل دوجی، کندل نزولی پوشاننده.",
+trade:"ورود فروش قوی.",
+chips:["نزولی","نادر","ژاپنی"],
+svg(){return wrap(c(35,75,28,25,78,G)+doji(80,35)+c(125,22,75,18,78,R,18),175)}},
+
+{id:150,name:"ماه کامل",en:"Full Moon",type:"bearish",group:"multi",rel:3,tf:"روزانه / هفتگی",
+desc:"بازار به اوج می‌رسد، چند کندل کوچک در اوج تشکیل می‌شوند، سپس نزول شروع می‌شود.",
+trade:"ورود فروش در اولین کندل نزولی پس از ناحیه تراکم.",
+chips:["نزولی","ماه کامل","اوج"],
+svg(){return wrap(c(22,52,22,18,56,G,10)+c(52,22,18,15,25,W,10)+c(82,18,20,15,22,W,9)+c(112,20,22,18,24,W,8)+c(142,22,55,52,26,R,12),175)}},
+
+// ═══ 151-200: NEW 50 PATTERNS ═══
+{id:151,name:"نیزه صعودی",en:"Bullish Spike",type:"bullish",group:"single",rel:4,tf:"روزانه",
+desc:"کندل صعودی با سایه پایینی بسیار بلند که دو برابر بدنه است. در کف قیمتی خریداران با قدرت وارد شدند و قیمت را به بالا کشاندند.",
+trade:"ورود خرید در بسته شدن کندل. حد ضرر زیر نوک سایه پایینی.",
+chips:["صعودی","سایه بلند","کف قیمتی"],
+svg(){return wrap(c(80,35,48,30,105,G,14)+arr(108,40,true,G))}},
+
+{id:152,name:"نیزه نزولی",en:"Bearish Spike",type:"bearish",group:"single",rel:4,tf:"روزانه",
+desc:"کندل نزولی با سایه بالایی بسیار بلند. در سقف قیمتی فروشندگان با قدرت وارد شدند.",
+trade:"ورود فروش در بسته شدن. حد ضرر بالای نوک سایه بالایی.",
+chips:["نزولی","سایه بلند","سقف قیمتی"],
+svg(){return wrap(c(80,52,65,18,70,R,14)+arr(108,78,false,R))}},
+
+{id:153,name:"گاو ماروبوزو",en:"Bullish Open Marubozu",type:"bullish",group:"single",rel:4,tf:"همه تایم‌فریم‌ها",
+desc:"کندل صعودی بدون سایه پایینی اما با سایه بالایی کوتاه. خریداران از همان باز شدن کنترل داشتند.",
+trade:"سیگنال صعودی قوی. ورود خرید در کندل بعدی.",
+chips:["صعودی","قوی","بدون سایه پایین"],
+svg(){return wrap(c(80,88,18,85,18,G,16)+`<line x1="80" y1="18" x2="80" y2="8" stroke="${G}" stroke-width="1.5"/>`)}},
+
+{id:154,name:"خرس ماروبوزو",en:"Bearish Open Marubozu",type:"bearish",group:"single",rel:4,tf:"همه تایم‌فریم‌ها",
+desc:"کندل نزولی بدون سایه بالایی. فروشندگان از همان لحظه باز شدن کنترل داشتند.",
+trade:"سیگنال نزولی قوی. ورود فروش.",
+chips:["نزولی","قوی","بدون سایه بالا"],
+svg(){return wrap(c(80,18,90,18,90,R,16)+`<line x1="80" y1="90" x2="80" y2="102" stroke="${R}" stroke-width="1.5"/>`)}},
+
+{id:155,name:"ستاره صبح دوجی بلند",en:"Long Doji Morning Star",type:"bullish",group:"triple",rel:5,tf:"روزانه / هفتگی",
+desc:"ستاره صبحگاهی که کندل میانی یک دوجی پا‌بلند است. تردید شدید در کف و آمادگی برای برگشت.",
+trade:"ورود خرید قوی در بسته شدن کندل سوم. یکی از قوی‌ترین الگوهای بازگشتی.",
+chips:["صعودی","دوجی پابلند","بسیار قوی"],
+svg(){return wrap(c(35,28,78,25,82,R)+`<rect x="74" y="88" width="13" height="3" fill="${W}" rx="1"/><line x1="80" y1="68" x2="80" y2="88" stroke="${W}" stroke-width="1.5"/><line x1="80" y1="91" x2="80" y2="112" stroke="${W}" stroke-width="1.5"/>`+c(125,75,25,22,78,G),175)}},
+
+{id:156,name:"ستاره شب دوجی بلند",en:"Long Doji Evening Star",type:"bearish",group:"triple",rel:5,tf:"روزانه / هفتگی",
+desc:"ستاره عصرگاهی با دوجی پابلند در میان. تردید شدید در اوج و بازگشت قوی.",
+trade:"ورود فروش در بسته شدن کندل سوم.",
+chips:["نزولی","دوجی پابلند","بسیار قوی"],
+svg(){return wrap(c(35,78,28,25,82,G)+`<rect x="74" y="18" width="13" height="3" fill="${W}" rx="1"/><line x1="80" y1="5" x2="80" y2="18" stroke="${W}" stroke-width="1.5"/><line x1="80" y1="21" x2="80" y2="38" stroke="${W}" stroke-width="1.5"/>`+c(125,25,78,22,82,R),175)}},
+
+{id:157,name:"الگوی ریشه",en:"Root Pattern",type:"bullish",group:"double",rel:3,tf:"روزانه",
+desc:"کندل نزولی با سایه پایینی بسیار بلند، سپس کندل صعودی. ریشه عمیق و بازگشت قیمت.",
+trade:"ورود خرید در بسته شدن کندل دوم.",
+chips:["صعودی","ریشه عمیق","بازگشت"],
+svg(){return wrap(c(52,35,72,30,108,R)+c(95,75,28,25,80,G))}},
+
+{id:158,name:"شانه سر شانه صعودی",en:"Inv. Head & Shoulders",type:"bullish",group:"multi",rel:5,tf:"روزانه / هفتگی",
+desc:"الگوی معکوس سر و شانه. سه کف که کف میانی پایین‌تر است. یکی از قابل‌اعتمادترین الگوهای بازگشتی.",
+trade:"ورود خرید در شکست خط گردن به بالا. هدف: اندازه سر.",
+chips:["صعودی","سر و شانه معکوس","بسیار قوی"],
+svg(){return wrap(c(18,68,95,92,98,R,9)+c(45,52,72,68,76,R,9)+c(72,38,108,105,112,R,11)+c(99,52,72,68,76,R,9)+c(126,65,92,88,96,G,9)+`<line x1="10" y1="72" x2="150" y2="72" stroke="${A}" stroke-width="1" stroke-dasharray="4,3"/>`,175)}},
+
+{id:159,name:"سر و شانه نزولی",en:"Head & Shoulders",type:"bearish",group:"multi",rel:5,tf:"روزانه / هفتگی",
+desc:"سه اوج که اوج میانی بالاتر است. کلاسیک‌ترین الگوی بازگشتی نزولی.",
+trade:"ورود فروش در شکست خط گردن به پایین. هدف: اندازه سر.",
+chips:["نزولی","سر و شانه","بسیار قوی","کلاسیک"],
+svg(){return wrap(c(18,52,22,18,56,G,9)+c(45,38,18,14,42,G,9)+c(72,18,8,2,22,G,11)+c(99,38,18,14,42,G,9)+c(126,52,22,18,56,R,9)+`<line x1="10" y1="52" x2="150" y2="52" stroke="${A}" stroke-width="1" stroke-dasharray="4,3"/>`,175)}},
+
+{id:160,name:"کانال صعودی",en:"Bullish Channel",type:"bullish",group:"multi",rel:3,tf:"روزانه / هفتگی",
+desc:"کندل‌ها در یک کانال موازی صعودی حرکت می‌کنند. هر کف بالاتر از کف قبلی و هر سقف بالاتر از سقف قبلی.",
+trade:"خرید در کف کانال. فروش در سقف کانال.",
+chips:["صعودی","کانال","ادامه روند"],
+svg(){return wrap(c(22,105,80,78,108,G,9)+c(52,80,55,52,84,G,9)+c(82,55,28,25,58,G,9)+c(112,28,12,8,32,G,9)+`<line x1="8" y1="108" x2="130" y2="28" stroke="${G}" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/><line x1="8" y1="80" x2="130" y2="8" stroke="${G}" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>`,175)}},
+
+{id:161,name:"کانال نزولی",en:"Bearish Channel",type:"bearish",group:"multi",rel:3,tf:"روزانه / هفتگی",
+desc:"کندل‌ها در کانال موازی نزولی حرکت می‌کنند. هر سقف پایین‌تر از سقف قبلی.",
+trade:"فروش در سقف کانال. خرید در کف برای اهداف کوتاه‌مدت.",
+chips:["نزولی","کانال","ادامه روند"],
+svg(){return wrap(c(22,22,52,18,56,R,9)+c(52,48,75,45,79,R,9)+c(82,72,95,68,99,R,9)+c(112,92,112,88,116,R,9)+`<line x1="8" y1="18" x2="130" y2="112" stroke="${R}" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/><line x1="8" y1="45" x2="130" y2="125" stroke="${R}" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>`,175)}},
+
+{id:162,name:"دوجی باد صبا",en:"Morning Wind Doji",type:"bullish",group:"double",rel:3,tf:"روزانه",
+desc:"یک کندل نزولی متوسط، سپس یک دوجی که با گپ پایین باز می‌شود. نشانه توقف فروش.",
+trade:"در صورت صعودی بودن کندل سوم، ورود خرید.",
+chips:["صعودی","دوجی","گپ پایین"],
+svg(){return wrap(c(52,28,68,25,72,R)+doji(100,85))}},
+
+{id:163,name:"قله دوجی شب",en:"Evening Wind Doji",type:"bearish",group:"double",rel:3,tf:"روزانه",
+desc:"کندل صعودی متوسط، سپس دوجی با گپ بالا. توقف خرید در اوج.",
+trade:"در صورت نزولی بودن کندل سوم، ورود فروش.",
+chips:["نزولی","دوجی","گپ بالا"],
+svg(){return wrap(c(52,72,28,25,76,G)+doji(100,18))}},
+
+{id:164,name:"صعود پلکانی",en:"Staircase Up",type:"bullish",group:"multi",rel:4,tf:"روزانه",
+desc:"مجموعه‌ای از کندل‌های صعودی و اصلاح‌های کوچک که شبیه پله‌های صعودی هستند. روند قوی و پایدار.",
+trade:"خرید در هر اصلاح. روند بسیار پایدار است.",
+chips:["صعودی","پلکانی","پایدار"],
+svg(){return wrap(c(18,112,85,82,115,G,10)+c(42,82,62,58,86,R,8)+c(66,58,38,34,62,G,10)+c(90,35,18,14,38,R,8)+c(114,15,5,2,18,G,10),175)}},
+
+{id:165,name:"نزول پلکانی",en:"Staircase Down",type:"bearish",group:"multi",rel:4,tf:"روزانه",
+desc:"مجموعه‌ای از کندل‌های نزولی و برگشت‌های کوچک. روند نزولی قوی و پایدار.",
+trade:"فروش در هر برگشت.",
+chips:["نزولی","پلکانی","پایدار"],
+svg(){return wrap(c(18,18,55,14,58,R,10)+c(42,58,72,68,62,G,8)+c(66,75,92,88,78,R,10)+c(90,95,108,104,98,G,8)+c(114,110,118,114,113,R,10),175)}},
+
+{id:166,name:"چرخش صعودی",en:"Bullish Pivot",type:"bullish",group:"triple",rel:4,tf:"روزانه / هفتگی",
+desc:"کندل نزولی، کندل با سایه پایینی بلند (pivot)، کندل صعودی. نقطه چرخش دقیق قیمت.",
+trade:"ورود خرید در بسته شدن کندل سوم. حد ضرر زیر pivot.",
+chips:["صعودی","نقطه چرخش","دقیق"],
+svg(){return wrap(c(35,25,72,22,76,R)+c(80,68,55,32,72,G,10)+c(125,58,22,18,62,G),175)}},
+
+{id:167,name:"چرخش نزولی",en:"Bearish Pivot",type:"bearish",group:"triple",rel:4,tf:"روزانه / هفتگی",
+desc:"کندل صعودی، کندل با سایه بالایی بلند، کندل نزولی. نقطه چرخش نزولی.",
+trade:"ورود فروش در بسته شدن کندل سوم.",
+chips:["نزولی","نقطه چرخش","دقیق"],
+svg(){return wrap(c(35,72,25,22,76,G)+c(80,42,55,55,18,R,10)+c(125,52,78,75,56,R),175)}},
+
+{id:168,name:"پرش گربه مرده",en:"Dead Cat Bounce",type:"bearish",group:"multi",rel:4,tf:"روزانه",
+desc:"پس از یک سقوط شدید، برگشت موقت کوچک رخ می‌دهد. این برگشت واقعی نیست و نزول ادامه دارد.",
+trade:"در اوج برگشت، فروش کنید. این یک تله است.",
+chips:["نزولی","برگشت کاذب","تله"],
+svg(){return wrap(c(18,12,72,8,76,R,12)+c(52,75,55,52,78,G,8)+c(82,55,62,58,58,G,7)+c(112,65,88,85,68,R,10)+c(142,90,108,105,94,R,12),175)}},
+
+{id:169,name:"شکست صعودی",en:"Bullish Breakout",type:"bullish",group:"double",rel:5,tf:"روزانه / هفتگی",
+desc:"قیمت پس از مدتی تراکم، با یک کندل صعودی قوی از مقاومت شکسته می‌شود. حجم بالا این شکست را تأیید می‌کند.",
+trade:"ورود خرید در بسته شدن کندل شکست. حد ضرر زیر ناحیه تراکم.",
+chips:["صعودی","شکست","حجم بالا","قوی"],
+svg(){return wrap(`<line x1="20" y1="42" x2="110" y2="42" stroke="${A}" stroke-width="1.5" stroke-dasharray="5,3"/>`+c(52,45,42,39,48,W,8)+c(72,42,40,36,46,W,8)+c(95,42,38,34,46,W,8)+c(130,38,8,5,75,G,15)+arr(155,22,true,G),175)}},
+
+{id:170,name:"شکست نزولی",en:"Bearish Breakout",type:"bearish",group:"double",rel:5,tf:"روزانه / هفتگی",
+desc:"قیمت پس از تراکم، با کندل نزولی قوی از حمایت شکسته می‌شود.",
+trade:"ورود فروش در بسته شدن کندل شکست.",
+chips:["نزولی","شکست","حجم بالا","قوی"],
+svg(){return wrap(`<line x1="20" y1="85" x2="110" y2="85" stroke="${A}" stroke-width="1.5" stroke-dasharray="5,3"/>`+c(52,82,85,78,89,W,8)+c(72,85,88,82,92,W,8)+c(95,88,85,80,92,W,8)+c(130,85,108,55,122,R,15)+arr(155,115,false,R),175)}},
+
+{id:171,name:"سه روش افقی",en:"Horizontal Three",type:"neutral",group:"triple",rel:2,tf:"روزانه",
+desc:"سه کندل با بسته شدن تقریباً یکسان. بازار در حال تثبیت قیمت در یک سطح است.",
+trade:"منتظر شکست به هر طرف بمانید.",
+chips:["بی‌طرف","تثبیت","شکست احتمالی"],
+svg(){return wrap(c(38,38,65,35,68,W)+c(80,35,62,32,65,W)+c(122,40,65,38,68,W)+`<line x1="20" y1="64" x2="150" y2="64" stroke="${A}" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>`,175)}},
+
+{id:172,name:"الگوی زیگزاگ صعودی",en:"Bullish Zigzag",type:"bullish",group:"multi",rel:3,tf:"روزانه",
+desc:"الگویی از کندل‌های متناوب که در مجموع روند صعودی دارند. هر موج صعودی بلندتر از موج نزولی است.",
+trade:"خرید در کف هر موج زیگزاگ.",
+chips:["صعودی","زیگزاگ","موج"],
+svg(){return wrap(c(18,100,75,72,104,G,10)+c(48,68,90,86,72,R,9)+c(78,85,48,44,88,G,10)+c(108,42,62,58,46,R,9)+c(138,58,22,18,62,G,10),175)}},
+
+{id:173,name:"تنفس بازار",en:"Market Breath",type:"neutral",group:"triple",rel:2,tf:"روزانه",
+desc:"کندل بزرگ صعودی، کندل کوچک (استراحت)، کندل بزرگ صعودی. بازار نفس گرفت و ادامه داد.",
+trade:"ادامه روند. ورود خرید در کندل کوچک.",
+chips:["صعودی","استراحت","ادامه"],
+svg(){return wrap(c(35,85,22,18,88,G,14)+c(80,22,28,18,32,W,8)+c(125,25,8,5,28,G,14),175)}},
+
+{id:174,name:"کندل دام",en:"Trap Candle",type:"neutral",group:"double",rel:3,tf:"روزانه",
+desc:"کندل صعودی که سپس توسط کندل نزولی بزرگ‌تر کاملاً بلعیده می‌شود. معامله‌گران در تله افتادند.",
+trade:"سیگنال برگشت قوی. فروش در بسته شدن کندل نزولی.",
+chips:["نزولی","دام","برگشت"],
+svg(){return wrap(c(52,45,28,25,48,G)+c(95,22,75,18,82,R,18)+arr(122,88,false,R))}},
+
+{id:175,name:"الگوی N صعودی",en:"Bullish N Pattern",type:"bullish",group:"triple",rel:4,tf:"روزانه / هفتگی",
+desc:"صعود، اصلاح، سپس صعود به بالاتر از اوج قبلی. شکل N می‌سازد. ادامه روند صعودی.",
+trade:"ورود خرید در شکست اوج قبلی.",
+chips:["صعودی","الگوی N","شکست"],
+svg(){return wrap(c(35,82,25,22,86,G)+c(80,22,55,52,26,R)+c(125,58,8,5,62,G),175)}},
+
+{id:176,name:"الگوی N نزولی",en:"Bearish N Pattern",type:"bearish",group:"triple",rel:4,tf:"روزانه / هفتگی",
+desc:"نزول، برگشت، سپس نزول به پایین‌تر از کف قبلی. شکل N معکوس. ادامه نزول.",
+trade:"ورود فروش در شکست کف قبلی.",
+chips:["نزولی","الگوی N معکوس","شکست"],
+svg(){return wrap(c(35,22,72,18,76,R)+c(80,75,42,38,78,G)+c(125,38,95,92,42,R),175)}},
+
+{id:177,name:"دوجی ستاره قطبی",en:"Polar Star Doji",type:"bullish",group:"single",rel:3,tf:"هفتگی",
+desc:"دوجی با سایه پایینی بسیار بلند در کف بازار. مانند ستاره قطبی جهت را نشان می‌دهد.",
+trade:"در کف روند نزولی، سیگنال خرید قوی.",
+chips:["صعودی","دوجی","کف بازار"],
+svg(){return wrap(`<rect x="74" y="35" width="13" height="3" fill="${G}" rx="1"/><line x1="80" y1="22" x2="80" y2="35" stroke="${G}" stroke-width="1.5"/><line x1="80" y1="38" x2="80" y2="108" stroke="${G}" stroke-width="1.5"/>`+arr(108,42,true,G))}},
+
+{id:178,name:"الگوی کمان صعودی",en:"Bullish Arc",type:"bullish",group:"multi",rel:3,tf:"روزانه / هفتگی",
+desc:"کندل‌ها یک قوس کف می‌سازند: نزول تدریجی، تثبیت، و سپس صعود تدریجی. برگشت آرام.",
+trade:"ورود خرید در تأیید صعود در سمت راست قوس.",
+chips:["صعودی","قوس","آرام"],
+svg(){return wrap(c(18,52,78,75,82,R,8)+c(46,82,95,92,98,R,8)+c(74,95,105,102,108,W,8)+c(102,85,72,68,88,G,8)+c(130,55,28,25,58,G,8),175)}},
+
+{id:179,name:"الگوی کمان نزولی",en:"Bearish Arc",type:"bearish",group:"multi",rel:3,tf:"روزانه / هفتگی",
+desc:"کندل‌ها یک قوس سقف می‌سازند. صعود تدریجی، اوج، نزول تدریجی.",
+trade:"ورود فروش در تأیید نزول در سمت راست قوس.",
+chips:["نزولی","قوس","اوج"],
+svg(){return wrap(c(18,72,38,34,76,G,8)+c(46,35,12,8,38,G,8)+c(74,10,18,5,22,W,8)+c(102,22,48,44,26,R,8)+c(130,52,82,78,56,R,8),175)}},
+
+{id:180,name:"هاراکیری صعودی",en:"Bullish Harakiri",type:"bullish",group:"double",rel:4,tf:"روزانه",
+desc:"کندل نزولی با سایه پایینی خیلی بلند، سپس کندل صعودی که بالای کندل اول می‌بندد. فروشندگان تسلیم شدند.",
+trade:"ورود خرید قوی. حد ضرر زیر سایه پایینی.",
+chips:["صعودی","تسلیم فروش","قوی"],
+svg(){return wrap(c(52,25,65,20,108,R)+c(95,72,18,15,76,G,15))}},
+
+{id:181,name:"هاراکیری نزولی",en:"Bearish Harakiri",type:"bearish",group:"double",rel:4,tf:"روزانه",
+desc:"کندل صعودی با سایه بالایی خیلی بلند، سپس کندل نزولی که پایین کندل اول می‌بندد.",
+trade:"ورود فروش قوی.",
+chips:["نزولی","تسلیم خرید","قوی"],
+svg(){return wrap(c(52,75,65,65,18,G)+c(95,22,72,18,76,R,15))}},
+
+{id:182,name:"الگوی ورود ایمن",en:"Safe Entry",type:"bullish",group:"triple",rel:4,tf:"روزانه",
+desc:"بعد از یک پوشا صعودی، یک اصلاح کوچک داریم که به بدنه پوشا نمی‌رسد، سپس کندل صعودی ادامه می‌دهد.",
+trade:"ورود خرید در کندل سوم. ریسک کم، پاداش بالا.",
+chips:["صعودی","ورود ایمن","ریسک کم"],
+svg(){return wrap(c(35,68,22,18,72,G,16)+c(80,22,35,32,26,R,9)+c(125,38,12,8,42,G,14),175)}},
+
+{id:183,name:"الگوی ورود ایمن نزولی",en:"Safe Short Entry",type:"bearish",group:"triple",rel:4,tf:"روزانه",
+desc:"بعد از پوشا نزولی، اصلاح کوچک که به بدنه پوشا نمی‌رسد، سپس ادامه نزول.",
+trade:"ورود فروش در کندل سوم.",
+chips:["نزولی","ورود ایمن","ریسک کم"],
+svg(){return wrap(c(35,22,68,18,72,R,16)+c(80,72,58,55,76,G,9)+c(125,55,88,85,58,R,14),175)}},
+
+{id:184,name:"ماروبوزو برگشتی",en:"Reversal Marubozu",type:"bullish",group:"double",rel:5,tf:"روزانه / هفتگی",
+desc:"کندل نزولی ماروبوزو، سپس کندل صعودی ماروبوزو. تغییر کامل و ناگهانی قدرت.",
+trade:"ورود خرید فوری. یکی از قوی‌ترین سیگنال‌ها.",
+chips:["صعودی","ماروبوزو","تغییر کامل","نادر"],
+svg(){return wrap(c(52,25,88,25,88,R,16)+c(95,88,25,25,88,G,16))}},
+
+{id:185,name:"ماروبوزو برگشتی نزولی",en:"Bearish Reversal Marubozu",type:"bearish",group:"double",rel:5,tf:"روزانه / هفتگی",
+desc:"کندل صعودی ماروبوزو، سپس کندل نزولی ماروبوزو. تغییر کامل قدرت به نزول.",
+trade:"ورود فروش فوری.",
+chips:["نزولی","ماروبوزو","تغییر کامل","نادر"],
+svg(){return wrap(c(52,88,25,25,88,G,16)+c(95,25,88,25,88,R,16))}},
+
+{id:186,name:"خط صبر",en:"Patience Line",type:"neutral",group:"multi",rel:2,tf:"روزانه",
+desc:"پنج یا شش کندل متوالی کوچک و متراکم. بازار صبر می‌کند. انرژی در حال جمع شدن است.",
+trade:"منتظر شکست بمانید. شکست احتمالاً قوی خواهد بود.",
+chips:["بی‌طرف","تراکم","انرژی انباشته"],
+svg(){return wrap(c(22,55,65,52,68,W,9)+c(48,60,68,56,72,W,9)+c(74,58,62,58,66,W,8)+c(100,62,68,60,72,W,8)+c(126,58,65,54,68,W,9),175)}},
+
+{id:187,name:"الگوی پرتاب",en:"Launch Pattern",type:"bullish",group:"triple",rel:4,tf:"روزانه",
+desc:"دو کندل کوچک با تراکم، سپس یک کندل صعودی بسیار بزرگ. مثل موشک از جا کنده می‌شود.",
+trade:"ورود خرید در کندل بزرگ. هدف بلند.",
+chips:["صعودی","انفجار","قوی"],
+svg(){return wrap(c(35,60,68,56,72,W,9)+c(80,65,72,68,78,W,9)+c(125,68,8,5,115,G,15)+arr(155,22,true,G),175)}},
+
+{id:188,name:"الگوی سقوط",en:"Crash Pattern",type:"bearish",group:"triple",rel:4,tf:"روزانه",
+desc:"دو کندل کوچک با تراکم، سپس یک کندل نزولی بسیار بزرگ. سقوط ناگهانی.",
+trade:"ورود فروش در کندل بزرگ.",
+chips:["نزولی","سقوط","قوی"],
+svg(){return wrap(c(35,42,55,38,58,W,9)+c(80,48,55,50,60,W,9)+c(125,52,108,48,115,R,15)+arr(155,115,false,R),175)}},
+
+{id:189,name:"کندل بلور",en:"Crystal Candle",type:"bullish",group:"single",rel:3,tf:"روزانه",
+desc:"کندل صعودی با سایه‌های کاملاً یکسان در هر دو طرف. تقارن کامل و قدرت خرید.",
+trade:"در روند صعودی، تأیید ادامه روند.",
+chips:["صعودی","متقارن","قدرت"],
+svg(){return wrap(c(80,42,68,22,88,G))}},
+
+{id:190,name:"کندل مسدود",en:"Blocked Candle",type:"bearish",group:"double",rel:3,tf:"روزانه",
+desc:"کندل صعودی قوی، سپس کندل نزولی که دقیقاً در قیمت باز شدن کندل اول بسته می‌شود. صعود مسدود شد.",
+trade:"در صورت تأیید، ورود فروش.",
+chips:["نزولی","مسدود","تله"],
+svg(){return wrap(c(52,72,28,25,76,G)+c(95,18,72,15,76,R)+`<line x1="35" y1="72" x2="115" y2="72" stroke="${A}" stroke-width="1" stroke-dasharray="3,3"/>`)}},
+
+{id:191,name:"الگوی دوگانه رنگین‌کمان",en:"Rainbow Double",type:"bullish",group:"triple",rel:3,tf:"روزانه",
+desc:"کندل نزولی، کندل دوجی رنگین در وسط (با سایه‌های بلند)، کندل صعودی. تنوع رنگ و انرژی.",
+trade:"ورود خرید در کندل سوم.",
+chips:["صعودی","دوجی","انرژی"],
+svg(){return wrap(c(35,28,72,25,76,R)+`<rect x="74" y="60" width="13" height="3" fill="${P}" rx="1"/><line x1="80" y1="32" x2="80" y2="60" stroke="${P}" stroke-width="1.5"/><line x1="80" y1="63" x2="80" y2="92" stroke="${P}" stroke-width="1.5"/>`+c(125,72,22,18,76,G),175)}},
+
+{id:192,name:"الگوی سه ضربدر",en:"Three Crosses",type:"neutral",group:"triple",rel:3,tf:"روزانه / هفتگی",
+desc:"سه دوجی متوالی با سایه‌های بلند در هر دو طرف. تردید شدید بازار قبل از یک حرکت بزرگ.",
+trade:"منتظر شکست قوی به هر طرف. حجم معاملات مهم است.",
+chips:["بی‌طرف","سه دوجی","حرکت بزرگ"],
+svg(){return wrap(`<rect x="29" y="60" width="13" height="3" fill="${W}" rx="1"/><line x1="35" y1="28" x2="35" y2="60" stroke="${W}" stroke-width="1.5"/><line x1="35" y1="63" x2="35" y2="98" stroke="${W}" stroke-width="1.5"/>`+`<rect x="73" y="58" width="13" height="3" fill="${W}" rx="1"/><line x1="80" y1="25" x2="80" y2="58" stroke="${W}" stroke-width="1.5"/><line x1="80" y1="61" x2="80" y2="95" stroke="${W}" stroke-width="1.5"/>`+`<rect x="117" y="62" width="13" height="3" fill="${W}" rx="1"/><line x1="123" y1="30" x2="123" y2="62" stroke="${W}" stroke-width="1.5"/><line x1="123" y1="65" x2="123" y2="100" stroke="${W}" stroke-width="1.5"/>`,175)}},
+
+{id:193,name:"الگوی رزمی",en:"Combat Pattern",type:"neutral",group:"double",rel:3,tf:"روزانه",
+desc:"دو کندل بزرگ در جهت مخالف هم که تقریباً یکسان هستند. جنگ واقعی بین خریداران و فروشندگان.",
+trade:"کندل سوم جهت برنده را نشان می‌دهد. صبر کنید.",
+chips:["بی‌طرف","جنگ","قدرت برابر"],
+svg(){return wrap(c(52,22,75,18,79,R,15)+c(95,78,25,22,82,G,15))}},
+
+{id:194,name:"تسلیم صعودی",en:"Bullish Capitulation",type:"bullish",group:"triple",rel:5,tf:"روزانه / هفتگی",
+desc:"کندل نزولی بسیار بزرگ (تسلیم فروش)، سپس کندل کوچک، سپس کندل صعودی قوی. فروشندگان تسلیم شدند.",
+trade:"ورود خرید قوی. معمولاً شروع روند صعودی جدید.",
+chips:["صعودی","تسلیم","بسیار قوی"],
+svg(){return wrap(c(35,18,98,14,102,R,16)+c(80,100,92,88,104,W,9)+c(125,88,18,15,92,G,15),175)}},
+
+{id:195,name:"تسلیم نزولی",en:"Bearish Capitulation",type:"bearish",group:"triple",rel:5,tf:"روزانه / هفتگی",
+desc:"کندل صعودی بسیار بزرگ (تسلیم خرید)، کندل کوچک، کندل نزولی قوی. خریداران تسلیم شدند.",
+trade:"ورود فروش. شروع روند نزولی جدید.",
+chips:["نزولی","تسلیم","بسیار قوی"],
+svg(){return wrap(c(35,88,8,5,92,G,16)+c(80,8,18,5,22,W,9)+c(125,22,88,85,26,R,15),175)}},
+
+{id:196,name:"کندل روز قضاوت",en:"Judgment Day",type:"neutral",group:"single",rel:4,tf:"هفتگی / ماهانه",
+desc:"کندل بسیار بزرگ با سایه‌های کوتاه که تقریباً کل محدوده قبلی را پوشش می‌دهد. تغییر بزرگ در بازار.",
+trade:"جهت کندل، جهت روند آینده را تعیین می‌کند.",
+chips:["قوی","تغییر بزرگ","بلند‌مدت"],
+svg(){return wrap(c(80,12,108,8,112,G,18))}},
+
+{id:197,name:"اوج احساسی",en:"Emotional Peak",type:"bearish",group:"triple",rel:4,tf:"روزانه",
+desc:"سه کندل صعودی با شکاف‌های بین آن‌ها. شتاب احساسی خریداران. بازار خیلی زود بازمی‌گردد.",
+trade:"ورود فروش. اوج احساسی پایدار نیست.",
+chips:["نزولی","احساسی","اوج ناپایدار"],
+svg(){return wrap(c(35,85,52,48,88,G)+c(80,38,18,15,42,G)+c(125,12,5,2,15,G)+arr(155,85,false,R),175)}},
+
+{id:198,name:"کف احساسی",en:"Emotional Bottom",type:"bullish",group:"triple",rel:4,tf:"روزانه",
+desc:"سه کندل نزولی با شکاف‌های بین آن‌ها. فشار فروش احساسی. بازار سریع بازمی‌گردد.",
+trade:"ورود خرید. کف احساسی پایدار نیست.",
+chips:["صعودی","احساسی","کف ناپایدار"],
+svg(){return wrap(c(35,22,58,55,26,R)+c(80,62,85,88,66,R)+c(125,88,108,112,92,R)+arr(155,45,true,G),175)}},
+
+{id:199,name:"الگوی ابرقهرمان",en:"Superhero Pattern",type:"bullish",group:"triple",rel:5,tf:"روزانه / هفتگی",
+desc:"پوشا صعودی کامل، اصلاح کوچک که نیمی از پوشا را پر می‌کند، سپس کندل صعودی بسیار قوی. سه مرحله قدرت.",
+trade:"ورود خرید در کندل سوم. هدف بلند. بسیار قابل‌اعتماد.",
+chips:["صعودی","بسیار قوی","سه مرحله"],
+svg(){return wrap(c(35,68,18,14,72,G,16)+c(80,18,42,38,22,R,9)+c(125,45,5,2,48,G,18),175)}},
+
+{id:200,name:"خداحافظ نزول",en:"Farewell Bear",type:"bullish",group:"multi",rel:5,tf:"روزانه / هفتگی",
+desc:"آخرین کندل نزولی بزرگ که با یک گپ پایین باز می‌شود اما بالاتر از باز شدن بسته می‌شود. آخرین تلاش فروشندگان.",
+trade:"ورود خرید قوی. فروشندگان دیگر قدرت ندارند.",
+chips:["صعودی","آخرین موج نزول","بسیار قوی"],
+svg(){return wrap(c(35,22,52,18,56,R)+c(80,52,42,38,88,R)+c(125,90,22,18,95,G,16)+arr(155,30,true,G),175)}}
+];
+
+// ════════════════════════════════════
+// RENDER ENGINE
+// ════════════════════════════════════
+const grid = document.getElementById('grid');
+let activeFilter='all', searchQ='', isListView=false;
+
+function relDots(n,type){
+  let h='<div class="rel-dots">';
+  const cls = type==='bullish'?'on-bull':type==='bearish'?'on-bear':'on-neu';
+  for(let i=1;i<=5;i++) h+=`<div class="dot${i<=n?' '+cls:''}"></div>`;
+  return h+'</div>';
+}
+
+function render(){
+  let list=patterns;
+  if(activeFilter!=='all') list=list.filter(p=>p.type===activeFilter||p.group===activeFilter);
+  if(searchQ){
+    const q=searchQ.toLowerCase();
+    list=list.filter(p=>p.name.includes(q)||p.en.toLowerCase().includes(q)||p.desc.includes(q)||p.chips.some(c=>c.includes(q)));
+  }
+  document.getElementById('visCnt').textContent=list.length;
+  grid.innerHTML='';
+  if(!list.length){
+    grid.innerHTML=`<div class="no-res"><span class="nr-icon">🔍</span><p>الگویی پیدا نشد</p></div>`;
+    return;
+  }
+  list.forEach((p,i)=>{
+    const typeClass=p.type==='bullish'?'bull':p.type==='bearish'?'bear':'neu';
+    const badgeClass=p.type==='bullish'?'badge-bull':p.type==='bearish'?'badge-bear':'badge-neu';
+    const badgeLabel=p.type==='bullish'?'📈 صعودی':p.type==='bearish'?'📉 نزولی':'⚡ خنثی';
+    const div=document.createElement('div');
+    div.className=`card ${typeClass}`;
+    div.style.animationDelay=`${Math.min(i*0.02,0.5)}s`;
+    div.innerHTML=`
+      <div class="cv">
+        <div class="cv-grid"></div>
+        <div class="cv-glow"></div>
+        <span class="badge ${badgeClass}">${badgeLabel}</span>
+        <span class="num-badge">${p.id}</span>
+        ${p.svg()}
+      </div>
+      <div class="cb">
+        <div class="cb-name">${p.name}</div>
+        <div class="cb-en">${p.en}</div>
+        <div class="cb-desc">${p.desc}</div>
+        <div class="cb-foot">
+          <div class="rel">${relDots(p.rel,p.type)}</div>
+          <div class="tf">${p.tf}</div>
+        </div>
+      </div>`;
+    div.addEventListener('click',()=>openModal(p));
+    grid.appendChild(div);
+  });
+}
+
+// MODAL
+function openModal(p){
+  const gc=p.type==='bullish'?G:p.type==='bearish'?R:P;
+  const badgeClass=p.type==='bullish'?'badge-bull':p.type==='bearish'?'badge-bear':'badge-neu';
+  const badgeLabel=p.type==='bullish'?'📈 صعودی':p.type==='bearish'?'📉 نزولی':'⚡ خنثی';
+  document.getElementById('mGlow').style.background=gc;
+  document.getElementById('mName').textContent=p.name;
+  document.getElementById('mEn').textContent=`${p.en} • الگو شماره ${p.id}`;
+  document.getElementById('mBadge').innerHTML=`<span class="badge ${badgeClass}" style="font-size:13px;padding:6px 16px;border-radius:20px;">${badgeLabel}</span>`;
+  document.getElementById('mDesc').textContent=p.desc;
+  document.getElementById('mTrade').textContent=p.trade;
+  document.getElementById('mTf').textContent=p.tf;
+  const chips=document.getElementById('mChips');
+  chips.innerHTML=p.chips.map(c=>`<span class="chip">${c}</span>`).join('')
+    +`<span class="chip">⭐ اعتبار: ${p.rel}/5</span>`;
+  // SVG — use innerHTML to avoid stale SVG node issues
+  const vis=document.getElementById('mVis');
+  const svgHtml=p.svg();
+  // replace only the svg part, keep grid+glow divs
+  // set via a dedicated container so pointer-events don't leak
+  let svgContainer=document.getElementById('mSvgContainer');
+  if(!svgContainer){
+    svgContainer=document.createElement('div');
+    svgContainer.id='mSvgContainer';
+    svgContainer.style.cssText='position:relative;z-index:1;pointer-events:none;';
+    vis.appendChild(svgContainer);
+  }
+  svgContainer.innerHTML=svgHtml;
+  const svgEl=svgContainer.querySelector('svg');
+  if(svgEl){
+    svgEl.style.transform='scale(1.5)';
+    svgEl.style.pointerEvents='none';
+  }
+  const overlay=document.getElementById('overlay');
+  overlay.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+// Use one-time delegation on overlay so it always works
+const overlayEl=document.getElementById('overlay');
+overlayEl.addEventListener('click',function(e){
+  if(e.target===overlayEl) closeModal();
+});
+document.getElementById('mClose').addEventListener('click',closeModal);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+// FILTERS
+document.querySelectorAll('.pill').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.pill').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter=btn.dataset.f;
+    render();
+  });
+});
+
+// SEARCH
+document.getElementById('searchInput').addEventListener('input',e=>{
+  searchQ=e.target.value.trim();
+  render();
+});
+
+// VIEW TOGGLE
+document.getElementById('btnGrid').addEventListener('click',()=>{
+  isListView=false;
+  grid.classList.remove('list-view');
+  document.getElementById('btnGrid').classList.add('active');
+  document.getElementById('btnList').classList.remove('active');
+});
+document.getElementById('btnList').addEventListener('click',()=>{
+  isListView=true;
+  grid.classList.add('list-view');
+  document.getElementById('btnList').classList.add('active');
+  document.getElementById('btnGrid').classList.remove('active');
+});
+
+// INIT
+document.getElementById('totalCount').textContent=patterns.length;
+render();
+</script>
+</body>
+</html>
